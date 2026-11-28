@@ -1,9 +1,9 @@
 employeeId,firstName,lastName,displayName,email,department,title,location,manager,status
 1001,Alice,Morgan,Alice Morgan,alice.morgan@example.com,Executive,Chief Executive Officer,New York,,Active
-1002,Brian,Chen,Brian Chen,brian.chen@example.com,IT,IT Director,New York,1001,Active
+1002,Brian,Chen,Brian Chen,brian.chen@example.com,IT,IT Director,New York,1000,Active
 1003,Carla,Ruiz,Carla Ruiz,carla.ruiz@example.com,Finance,Finance Manager,Chicago,1001,Active
-1004,David,Okafor,David Okafor,david.okafor@example.com,IT,Systems Engineer,New York,1002,Active
-1005,Emma,Novak,Emma Novak,emma.novak@example.com,IT,Security Analyst,Austin,1002,Active
+1004,David,Okafor,David Okafor,david.okafor@example.com,IT,Systems Engineer,New York,1000,Active
+1005,Emma,Novak,Emma Novak,emma.novak@example.com,IT,Security Analyst,Austin,1000,Active
 1006,Frank,Patel,Frank Patel,frank.patel@example.com,Finance,Accountant,Chicago,1003,Active
 1007,Grace,Kim,Grace Kim,grace.kim@example.com,Finance,Payroll Specialist,Chicago,1003,Active
 1008,Henry,Walsh,Henry Walsh,henry.walsh@example.com,HR,HR Manager,Austin,1001,Active
@@ -29,3 +29,7 @@ employeeId,firstName,lastName,displayName,email,department,title,location,manage
 1028,Benjamin,Ford,Benjamin Ford,benjamin.ford@example.com,IT,Help Desk Technician,Chicago,1002,Active
 1029,Chloe,Bennett,Chloe Bennett,chloe.bennett@example.com,Finance,Auditor,New York,1003,Active
 1030,Daniel,Kowalski,Daniel Kowalski,daniel.kowalski@example.com,Sales,Sales Representative,Chicago,1011,Inactive
+1000,Gabe,Itegbe,Gabe Itegbe,gabe.itegbe@example.com,Executive,Senior Director Cybersecurity,Washington D.C,1001,Active
+1031,Brandi,Edwards,Brandi Edwards,brandi.edwards@example.com,IT,Manager Cybersecurity,Dallas,1000,Active
+1032,Thomas,Whitaker,Thomas Whitaker,thomas.whitaker@example.com,IT,Lead Engineer Cybersecurity,St. Louis,1000,Active
+1033,Paul,Nelson,Paul Nelson,paul.nelson@example.com,IT,Senior System Engineer,Houston,1000,Active
