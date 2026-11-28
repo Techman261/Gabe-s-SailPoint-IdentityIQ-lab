@@ -1,0 +1,764 @@
+{
+  "serviceAccount": "svc-iiq@lab.example.com",
+  "users": [
+    {
+      "id": "00u00000000001000",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "gabe.itegbe@example.com",
+        "email": "gabe.itegbe@example.com",
+        "firstName": "Gabe",
+        "lastName": "Itegbe",
+        "displayName": "Gabe Itegbe",
+        "employeeNumber": "1000",
+        "department": "Executive",
+        "title": "Senior Director Cybersecurity",
+        "city": "Washington D.C",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001001",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "alice.morgan@example.com",
+        "email": "alice.morgan@example.com",
+        "firstName": "Alice",
+        "lastName": "Morgan",
+        "displayName": "Alice Morgan",
+        "employeeNumber": "1001",
+        "department": "Executive",
+        "title": "Chief Executive Officer",
+        "city": "New York",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001002",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "brian.chen@example.com",
+        "email": "brian.chen@example.com",
+        "firstName": "Brian",
+        "lastName": "Chen",
+        "displayName": "Brian Chen",
+        "employeeNumber": "1002",
+        "department": "IT",
+        "title": "IT Director",
+        "city": "New York",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001004",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "david.okafor@example.com",
+        "email": "david.okafor@example.com",
+        "firstName": "David",
+        "lastName": "Okafor",
+        "displayName": "David Okafor",
+        "employeeNumber": "1004",
+        "department": "IT",
+        "title": "Systems Engineer",
+        "city": "New York",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001005",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "emma.novak@example.com",
+        "email": "emma.novak@example.com",
+        "firstName": "Emma",
+        "lastName": "Novak",
+        "displayName": "Emma Novak",
+        "employeeNumber": "1005",
+        "department": "IT",
+        "title": "Security Analyst",
+        "city": "Austin",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001010",
+      "status": "DEPROVISIONED",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "jack.turner@example.com",
+        "email": "jack.turner@example.com",
+        "firstName": "Jack",
+        "lastName": "Turner",
+        "displayName": "Jack Turner",
+        "employeeNumber": "1010",
+        "department": "IT",
+        "title": "Help Desk Technician",
+        "city": "New York",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001011",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "karen.liu@example.com",
+        "email": "karen.liu@example.com",
+        "firstName": "Karen",
+        "lastName": "Liu",
+        "displayName": "Karen Liu",
+        "employeeNumber": "1011",
+        "department": "Sales",
+        "title": "Sales Director",
+        "city": "Chicago",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001012",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "luis.ortega@example.com",
+        "email": "luis.ortega@example.com",
+        "firstName": "Luis",
+        "lastName": "Ortega",
+        "displayName": "Luis Ortega",
+        "employeeNumber": "1012",
+        "department": "Sales",
+        "title": "Account Executive",
+        "city": "Chicago",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001018",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "rachel.adams@example.com",
+        "email": "rachel.adams@example.com",
+        "firstName": "Rachel",
+        "lastName": "Adams",
+        "displayName": "Rachel Adams",
+        "employeeNumber": "1018",
+        "department": "IT",
+        "title": "Network Engineer",
+        "city": "New York",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001019",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "samuel.wright@example.com",
+        "email": "samuel.wright@example.com",
+        "firstName": "Samuel",
+        "lastName": "Wright",
+        "displayName": "Samuel Wright",
+        "employeeNumber": "1019",
+        "department": "IT",
+        "title": "Database Administrator",
+        "city": "Chicago",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001020",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "tara.nguyen@example.com",
+        "email": "tara.nguyen@example.com",
+        "firstName": "Tara",
+        "lastName": "Nguyen",
+        "displayName": "Tara Nguyen",
+        "employeeNumber": "1020",
+        "department": "IT",
+        "title": "Software Developer",
+        "city": "Austin",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001021",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "umar.haddad@example.com",
+        "email": "umar.haddad@example.com",
+        "firstName": "Umar",
+        "lastName": "Haddad",
+        "displayName": "Umar Haddad",
+        "employeeNumber": "1021",
+        "department": "IT",
+        "title": "Cloud Engineer",
+        "city": "Austin",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001028",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "benjamin.ford@example.com",
+        "email": "benjamin.ford@example.com",
+        "firstName": "Benjamin",
+        "lastName": "Ford",
+        "displayName": "Benjamin Ford",
+        "employeeNumber": "1028",
+        "department": "IT",
+        "title": "Help Desk Technician",
+        "city": "Chicago",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001031",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "brandi.edwards@example.com",
+        "email": "brandi.edwards@example.com",
+        "firstName": "Brandi",
+        "lastName": "Edwards",
+        "displayName": "Brandi Edwards",
+        "employeeNumber": "1031",
+        "department": "IT",
+        "title": "Manager Cybersecurity",
+        "city": "Dallas",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001032",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "thomas.whitaker@example.com",
+        "email": "thomas.whitaker@example.com",
+        "firstName": "Thomas",
+        "lastName": "Whitaker",
+        "displayName": "Thomas Whitaker",
+        "employeeNumber": "1032",
+        "department": "IT",
+        "title": "Lead Engineer Cybersecurity",
+        "city": "St. Louis",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00u00000000001033",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "paul.nelson@example.com",
+        "email": "paul.nelson@example.com",
+        "firstName": "Paul",
+        "lastName": "Nelson",
+        "displayName": "Paul Nelson",
+        "employeeNumber": "1033",
+        "department": "IT",
+        "title": "Senior System Engineer",
+        "city": "Houston",
+        "userType": "Employee"
+      }
+    },
+    {
+      "id": "00usvciiq0000001",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "svc-iiq@lab.example.com",
+        "email": "svc-iiq@lab.example.com",
+        "firstName": "IdentityIQ",
+        "lastName": "Service",
+        "displayName": "IdentityIQ Service",
+        "employeeNumber": "",
+        "department": "",
+        "title": "API service account",
+        "city": "",
+        "userType": "Service"
+      }
+    },
+    {
+      "id": "00ucontractor001",
+      "status": "ACTIVE",
+      "created": "2026-11-28T14:00:00.000Z",
+      "activated": "2026-11-28T14:00:00.000Z",
+      "statusChanged": "2026-11-28T14:00:00.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-28T14:00:00.000Z",
+      "passwordChanged": "2026-11-28T14:00:00.000Z",
+      "profile": {
+        "login": "jordan.lee@partner.example.com",
+        "email": "jordan.lee@partner.example.com",
+        "firstName": "Jordan",
+        "lastName": "Lee",
+        "displayName": "Jordan Lee",
+        "employeeNumber": "",
+        "department": "IT",
+        "title": "Contract Pen Tester",
+        "city": "Remote",
+        "userType": "Contractor"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "00geveryone00001",
+      "name": "Everyone",
+      "type": "BUILT_IN",
+      "description": "All users in the organization",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "00goktaadmins001",
+      "name": "Okta Administrators",
+      "type": "OKTA_GROUP",
+      "description": "Super and org admins",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "00gcybersec00001",
+      "name": "Cybersecurity Team",
+      "type": "OKTA_GROUP",
+      "description": "Security engineering and operations",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "00gengineering01",
+      "name": "Engineering",
+      "type": "OKTA_GROUP",
+      "description": "IT engineering staff",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "00gsalesteam0001",
+      "name": "Sales Team",
+      "type": "OKTA_GROUP",
+      "description": "Sales staff",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "00gmfarequired01",
+      "name": "MFA Required",
+      "type": "OKTA_GROUP",
+      "description": "Users who must enrol a second factor",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    }
+  ],
+  "apps": [
+    {
+      "id": "0oacrm000000001",
+      "name": "lab_crm",
+      "label": "Lab CRM",
+      "status": "ACTIVE",
+      "signOnMode": "SAML_2_0",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "0oachat00000001",
+      "name": "lab_chat",
+      "label": "Lab Team Chat",
+      "status": "ACTIVE",
+      "signOnMode": "OPENID_CONNECT",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    },
+    {
+      "id": "0oavpn000000001",
+      "name": "lab_vpn",
+      "label": "VPN Portal",
+      "status": "ACTIVE",
+      "signOnMode": "SAML_2_0",
+      "created": "2026-11-28T14:00:00.000Z",
+      "lastUpdated": "2026-11-28T14:00:00.000Z"
+    }
+  ],
+  "memberships": [
+    [
+      "00geveryone00001",
+      "00u00000000001000"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001001"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001002"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001004"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001005"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001010"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001011"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001012"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001018"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001019"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001020"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001021"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001028"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001031"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001032"
+    ],
+    [
+      "00geveryone00001",
+      "00u00000000001033"
+    ],
+    [
+      "00geveryone00001",
+      "00usvciiq0000001"
+    ],
+    [
+      "00geveryone00001",
+      "00ucontractor001"
+    ],
+    [
+      "00goktaadmins001",
+      "00u00000000001000"
+    ],
+    [
+      "00goktaadmins001",
+      "00u00000000001002"
+    ],
+    [
+      "00goktaadmins001",
+      "00usvciiq0000001"
+    ],
+    [
+      "00gcybersec00001",
+      "00u00000000001000"
+    ],
+    [
+      "00gcybersec00001",
+      "00u00000000001005"
+    ],
+    [
+      "00gcybersec00001",
+      "00u00000000001031"
+    ],
+    [
+      "00gcybersec00001",
+      "00u00000000001032"
+    ],
+    [
+      "00gcybersec00001",
+      "00u00000000001033"
+    ],
+    [
+      "00gcybersec00001",
+      "00ucontractor001"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001002"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001004"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001018"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001019"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001020"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001021"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001028"
+    ],
+    [
+      "00gengineering01",
+      "00u00000000001033"
+    ],
+    [
+      "00gsalesteam0001",
+      "00u00000000001011"
+    ],
+    [
+      "00gsalesteam0001",
+      "00u00000000001012"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001000"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001001"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001002"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001005"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001031"
+    ],
+    [
+      "00gmfarequired01",
+      "00u00000000001032"
+    ]
+  ],
+  "appAssignments": [
+    [
+      "0oachat00000001",
+      "00u00000000001000"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001001"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001002"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001004"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001005"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001010"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001011"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001012"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001018"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001019"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001020"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001021"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001028"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001031"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001032"
+    ],
+    [
+      "0oachat00000001",
+      "00u00000000001033"
+    ],
+    [
+      "0oachat00000001",
+      "00ucontractor001"
+    ],
+    [
+      "0oacrm000000001",
+      "00u00000000001001"
+    ],
+    [
+      "0oacrm000000001",
+      "00u00000000001011"
+    ],
+    [
+      "0oacrm000000001",
+      "00u00000000001012"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001000"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001002"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001005"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001031"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001032"
+    ],
+    [
+      "0oavpn000000001",
+      "00u00000000001033"
+    ],
+    [
+      "0oavpn000000001",
+      "00ucontractor001"
+    ]
+  ]
+}

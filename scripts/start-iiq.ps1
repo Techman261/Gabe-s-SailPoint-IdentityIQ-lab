@@ -11,6 +11,8 @@ Start-Process "$base\apache-tomcat-9.0.118\bin\catalina.bat" -ArgumentList 'run'
 Start-Process python -ArgumentList '-I', "$base\mockapi\devtrack_api.py"
 # HelpTrack mock ticketing API used by the "HelpTrack Ticketing" Web Services application
 Start-Process python -ArgumentList '-I', "$base\helptrack\helptrack_api.py"
+# Okta lab mock (Okta-compatible /api/v1 on port 8097) used by the "Lab Okta" application
+Start-Process python -ArgumentList '-I', "$base\oktamock\okta_mock.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}
