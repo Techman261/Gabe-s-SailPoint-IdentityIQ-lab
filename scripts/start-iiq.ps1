@@ -9,6 +9,8 @@ $env:CATALINA_HOME = "$base\apache-tomcat-9.0.118"
 Start-Process "$base\apache-tomcat-9.0.118\bin\catalina.bat" -ArgumentList 'run'
 # DevTrack mock REST API used by the "DevTrack" Web Services application
 Start-Process python -ArgumentList '-I', "$base\mockapi\devtrack_api.py"
+# HelpTrack mock ticketing API used by the "HelpTrack Ticketing" Web Services application
+Start-Process python -ArgumentList '-I', "$base\helptrack\helptrack_api.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}

@@ -1,0 +1,116 @@
+{
+  "next": 1004,
+  "groups": [
+    {
+      "id": "fin-viewer",
+      "name": "Finance Ledger Read-Only",
+      "description": "View ledgers and reports"
+    },
+    {
+      "id": "fin-approver",
+      "name": "Finance Ledger Invoice Approver",
+      "description": "Approve invoices up to the delegated limit"
+    },
+    {
+      "id": "fin-admin",
+      "name": "Finance Ledger Administrator",
+      "description": "Configure the ledger and manage users"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "a1003",
+      "username": "cruiz",
+      "employeeId": "1003",
+      "displayName": "Carla Ruiz",
+      "email": "carla.ruiz@example.com",
+      "status": "active",
+      "groups": [
+        "fin-admin",
+        "fin-approver"
+      ]
+    },
+    {
+      "id": "a1006",
+      "username": "fpatel",
+      "employeeId": "1006",
+      "displayName": "Frank Patel",
+      "email": "frank.patel@example.com",
+      "status": "active",
+      "groups": [
+        "fin-approver"
+      ]
+    },
+    {
+      "id": "a1007",
+      "username": "gkim",
+      "employeeId": "1007",
+      "displayName": "Grace Kim",
+      "email": "grace.kim@example.com",
+      "status": "active",
+      "groups": [
+        "fin-viewer",
+        "fin-approver"
+      ]
+    },
+    {
+      "id": "a1022",
+      "username": "vprice",
+      "employeeId": "1022",
+      "displayName": "Vanessa Price",
+      "email": "vanessa.price@example.com",
+      "status": "active",
+      "groups": [
+        "fin-approver"
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "HT-1001",
+      "status": "closed",
+      "action": "Create Account",
+      "account": "a1022",
+      "employeeId": "1022",
+      "username": "vprice",
+      "displayName": "Vanessa Price",
+      "email": "vanessa.price@example.com",
+      "groups": [],
+      "opened": "2026-11-28T06:12:50Z",
+      "closed": "2026-11-28T06:13:23Z",
+      "summary": "Create Account for Vanessa Price"
+    },
+    {
+      "id": "HT-1002",
+      "status": "closed",
+      "action": "Add Entitlement",
+      "account": "a1022",
+      "employeeId": "",
+      "username": "",
+      "displayName": "",
+      "email": "",
+      "groups": [
+        "fin-approver"
+      ],
+      "opened": "2026-11-28T06:12:50Z",
+      "closed": "2026-11-28T06:13:24Z",
+      "summary": "Add Entitlement for a1022 (fin-approver)"
+    },
+    {
+      "id": "HT-1003",
+      "status": "closed",
+      "action": "Add Entitlement",
+      "account": "a1007",
+      "employeeId": "1007",
+      "username": "gkim",
+      "displayName": "Grace Kim",
+      "email": "grace.kim@example.com",
+      "groups": [
+        "fin-approver"
+      ],
+      "opened": "2026-11-28T06:12:52Z",
+      "closed": "2026-11-28T06:13:24Z",
+      "summary": "Add Entitlement for a1007 (fin-approver)"
+    }
+  ]
+}
