@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Plugin PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Plugin certificationLevel="None" displayName="Lab Impersonation" name="LabImpersonation" minSystemVersion="8.0" version="1.0.1" rightRequired="SystemAdministrator">
+  <Attributes>
+    <Map>
+      <entry key="fullPage">
+        <value>
+          <FullPage title="Lab Impersonation"/>
+        </value>
+      </entry>
+      <entry key="restResources">
+        <value>
+          <List>
+            <String>com.lab.impersonation.ImpersonationResource</String>
+          </List>
+        </value>
+      </entry>
+      <entry key="snippets">
+        <value>
+          <List>
+            <Snippet regexPattern=".*" rightRequired="">
+              <Scripts>
+                <String>ui/js/common.js</String>
+                <String>ui/js/banner.js</String>
+              </Scripts>
+              <StyleSheets>
+                <String>ui/css/labimp.css</String>
+              </StyleSheets>
+            </Snippet>
+          </List>
+        </value>
+      </entry>
+    </Map>
+  </Attributes>
+</Plugin>

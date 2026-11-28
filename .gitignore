@@ -1,0 +1,18 @@
+# Never commit lab secrets
+*.cfg
+!*.cfg.example
+iiq.properties
+*.key
+*.pem
+
+# Never commit database dumps or SailPoint product files
+*.sql
+*.war
+*.jar
+identityiq/
+WEB-INF/
+
+# Build output
+build/
+*.zip
+__pycache__/

@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="DevTrack - After Provisioning" type="AfterProvisioning">
+  <Description>DevTrack: audit every account request and its result after provisioning.</Description>
+  <Signature returnType="void">
+    <Inputs>
+      <Argument name="log" type="org.apache.commons.logging.Log"/>
+      <Argument name="context" type="sailpoint.api.SailPointContext"/>
+      <Argument name="plan" type="sailpoint.object.ProvisioningPlan"/>
+      <Argument name="application" type="sailpoint.object.Application"/>
+      <Argument name="result" type="sailpoint.object.ProvisioningResult"/>
+    </Inputs>
+  </Signature>
+  <Source>
+import sailpoint.object.AuditEvent;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.object.ProvisioningResult;
+
+String clip(String s) { return (s == null) ? null : (s.length() &gt; 450 ? s.substring(0, 450) : s); }
+
+if (plan == null || plan.getAccountRequests() == null) return;
+
+String who = (plan.getIdentity() != null) ? plan.getIdentity().getName() : "(no identity)";
+for (AccountRequest ar : plan.getAccountRequests()) {
+    if (!application.getName().equals(ar.getApplicationName())) continue;
+
+    ProvisioningResult res = ar.getResult();
+    if (res == null) res = plan.getResult();
+    if (res == null) res = result;
+    String status = (res == null) ? "committed" : res.getStatus();
+    String errors = (res == null || res.getErrors() == null) ? null : res.getErrors().toString();
+
+    StringBuilder attrs = new StringBuilder();
+    if (ar.getAttributeRequests() != null) {
+        for (AttributeRequest req : ar.getAttributeRequests()) {
+            attrs.append(req.getName()).append(' ').append(req.getOperation()).append(' ').append(req.getValue()).append("; ");
+        }
+    }
+
+    // A Create has no native identity yet when the plan is built, so fall back to the requested username.
+    String account = ar.getNativeIdentity();
+    if (account == null &amp;&amp; ar.getAttributeRequest("username") != null) account = String.valueOf(ar.getAttributeRequest("username").getValue());
+    AuditEvent ev = new AuditEvent(who, "DevTrackProvisioning", account);
+    ev.setApplication(application.getName());
+    ev.setString1(String.valueOf(ar.getOperation()));
+    ev.setString2(status);
+    ev.setString3(clip(attrs.toString()));
+    ev.setString4(clip(errors));
+    context.saveObject(ev);
+
+    log.info("DevTrack AfterProvisioning: " + ar.getOperation() + " for " + who + " -&gt; " + status
+             + (errors == null ? "" : " errors=" + errors));
+}
+context.commitTransaction();
+</Source>
+</Rule>

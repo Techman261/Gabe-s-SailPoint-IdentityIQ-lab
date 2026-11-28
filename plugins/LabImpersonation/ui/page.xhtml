@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+<body>
+<ui:composition>
+  <link rel="stylesheet" href="#{base.requestContextPath}/plugin/LabImpersonation/ui/css/labimp.css"/>
+  <div id="labImpPage">
+    <h1>Lab Impersonation</h1>
+    <div class="note">
+      See IdentityIQ as another user. Only System Administrators can start impersonating; other System
+      Administrators, workgroups and inactive identities can't be impersonated. Every start and stop is written
+      to the audit log (actions <b>LabImpersonationStart</b> / <b>LabImpersonationStop</b>). Use the red banner
+      at the bottom of the screen to stop.
+    </div>
+    <div class="bar">
+      <input type="text" id="labImpQ" placeholder="Search by name"/>
+      <button type="button" id="labImpGo">Search</button>
+    </div>
+    <div class="err" id="labImpErr"></div>
+    <table>
+      <thead><tr><th>Identity</th><th>Email</th><th>Department</th><th>Manager</th><th></th></tr></thead>
+      <tbody id="labImpRows"><tr><td colspan="5">Loading...</td></tr></tbody>
+    </table>
+  </div>
+  <script src="#{base.requestContextPath}/plugin/LabImpersonation/ui/js/common.js"></script>
+  <script src="#{base.requestContextPath}/plugin/LabImpersonation/ui/js/page.js"></script>
+</ui:composition>
+</body>
+</html>

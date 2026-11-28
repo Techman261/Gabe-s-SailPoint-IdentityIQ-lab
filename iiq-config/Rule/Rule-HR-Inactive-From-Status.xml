@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="HR - Inactive From Status" type="IdentityAttribute">
+  <Description>Returns true when the HR account's status column is anything other than Active.</Description>
+  <Source>
+import sailpoint.object.Link;
+Object status = null;
+if (link != void &amp;&amp; link != null) {
+    status = link.getAttribute("status");
+} else if (identity != void &amp;&amp; identity != null) {
+    for (Link l : identity.getLinks()) {
+        if ("HR Employees".equals(l.getApplicationName())) { status = l.getAttribute("status"); break; }
+    }
+}
+if (status == null) return Boolean.FALSE;
+return Boolean.valueOf(!"Active".equalsIgnoreCase(status.toString().trim()));
+</Source>
+</Rule>

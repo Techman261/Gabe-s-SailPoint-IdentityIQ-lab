@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="DevTrack Provisioning Test">
+  <Description>Lab test: sends provisioning plans through the Provisioner to the DevTrack Web Services connector.</Description>
+  <Source>
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.api.Provisioner;
+
+StringBuilder out = new StringBuilder();
+
+String runPlan(String label, String identityName, AccountRequest ar) {
+    Identity id = context.getObjectByName(Identity.class, identityName);
+    ProvisioningPlan plan = new ProvisioningPlan();
+    plan.setIdentity(id);
+    plan.add(ar);
+    Provisioner prov = new Provisioner(context);
+    ProvisioningProject project = prov.compile(plan);
+    prov.execute(project);
+    String status = "unknown";
+    List plans = project.getPlans();
+    if (plans != null) {
+        for (Object o : plans) {
+            ProvisioningPlan p = (ProvisioningPlan) o;
+            if (p.getAccountRequests() != null) {
+                for (Object a : p.getAccountRequests()) {
+                    AccountRequest r = (AccountRequest) a;
+                    ProvisioningResult res = r.getResult() != null ? r.getResult() : p.getResult();
+                    status = (res == null) ? "no result (committed)" : res.getStatus() + " " + (res.getErrors() == null ? "" : res.getErrors().toString());
+                }
+            }
+        }
+    }
+    return label + " -&gt; " + status + "\n";
+}
+
+// 1. Add Entitlement: Tara Nguyen gets Release Managers
+AccountRequest a1 = new AccountRequest(AccountRequest.Operation.Modify, "DevTrack", null, "u1020");
+a1.add(new AttributeRequest("groups", ProvisioningPlan.Operation.Add, "grp-release"));
+out.append(runPlan("Add Entitlement   (Tara Nguyen + grp-release)", "Tara Nguyen", a1));
+
+// 2. Remove Entitlement: svc-ci-bot loses Release Managers
+AccountRequest a2 = new AccountRequest(AccountRequest.Operation.Modify, "DevTrack", null, "svc01");
+a2.add(new AttributeRequest("groups", ProvisioningPlan.Operation.Remove, "grp-release"));
+out.append(runPlan("Remove Entitlement(svc-ci-bot - grp-release)", "svc-ci-bot", a2));
+
+// 3. Create Account: Isabel Santos (values come from the DevTrack Create Account policy) + Viewers
+AccountRequest a3 = new AccountRequest(AccountRequest.Operation.Create, "DevTrack", null, null);
+a3.add(new AttributeRequest("groups", ProvisioningPlan.Operation.Add, "grp-viewers"));
+out.append(runPlan("Create Account    (Isabel Santos)", "Isabel Santos", a3));
+
+// 4. Disable then 5. Enable: Rachel Adams
+out.append(runPlan("Disable Account   (Rachel Adams)", "Rachel Adams", new AccountRequest(AccountRequest.Operation.Disable, "DevTrack", null, "u1018")));
+out.append(runPlan("Enable Account    (Rachel Adams)", "Rachel Adams", new AccountRequest(AccountRequest.Operation.Enable, "DevTrack", null, "u1018")));
+
+return out.toString();
+</Source>
+</Rule>

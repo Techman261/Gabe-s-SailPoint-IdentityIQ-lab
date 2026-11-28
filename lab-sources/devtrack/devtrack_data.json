@@ -1,0 +1,254 @@
+{
+  "groups": [
+    {
+      "id": "grp-admins",
+      "name": "DevTrack Admins",
+      "description": "Full administrative access to DevTrack"
+    },
+    {
+      "id": "grp-developers",
+      "name": "Developers",
+      "description": "Create and update issues and code reviews"
+    },
+    {
+      "id": "grp-viewers",
+      "name": "Viewers",
+      "description": "Read-only access to projects"
+    },
+    {
+      "id": "grp-release",
+      "name": "Release Managers",
+      "description": "Approve and publish releases"
+    },
+    {
+      "id": "grp-support",
+      "name": "Support Desk",
+      "description": "Triage customer tickets"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1002",
+      "username": "bchen",
+      "employeeId": "1002",
+      "firstName": "Brian",
+      "lastName": "Chen",
+      "email": "brian.chen@example.com",
+      "status": "active",
+      "groups": [
+        "grp-admins",
+        "grp-release"
+      ]
+    },
+    {
+      "id": "u1004",
+      "username": "dokafor",
+      "employeeId": "1004",
+      "firstName": "David",
+      "lastName": "Okafor",
+      "email": "david.okafor@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers",
+        "grp-release"
+      ]
+    },
+    {
+      "id": "u1005",
+      "username": "enovak",
+      "employeeId": "1005",
+      "firstName": "Emma",
+      "lastName": "Novak",
+      "email": "emma.novak@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers",
+        "grp-admins"
+      ]
+    },
+    {
+      "id": "u1010",
+      "username": "jturner",
+      "employeeId": "1010",
+      "firstName": "Jack",
+      "lastName": "Turner",
+      "email": "jack.turner@example.com",
+      "status": "active",
+      "groups": [
+        "grp-support"
+      ]
+    },
+    {
+      "id": "u1018",
+      "username": "radams",
+      "employeeId": "1018",
+      "firstName": "Rachel",
+      "lastName": "Adams",
+      "email": "rachel.adams@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers"
+      ]
+    },
+    {
+      "id": "u1019",
+      "username": "swright",
+      "employeeId": "1019",
+      "firstName": "Samuel",
+      "lastName": "Wright",
+      "email": "samuel.wright@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers",
+        "grp-release"
+      ]
+    },
+    {
+      "id": "u1020",
+      "username": "tnguyen",
+      "employeeId": "1020",
+      "firstName": "Tara",
+      "lastName": "Nguyen",
+      "email": "tara.nguyen@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers",
+        "grp-release"
+      ]
+    },
+    {
+      "id": "u1021",
+      "username": "uhaddad",
+      "employeeId": "1021",
+      "firstName": "Umar",
+      "lastName": "Haddad",
+      "email": "umar.haddad@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers",
+        "grp-release"
+      ]
+    },
+    {
+      "id": "u1028",
+      "username": "bford",
+      "employeeId": "1028",
+      "firstName": "Benjamin",
+      "lastName": "Ford",
+      "email": "benjamin.ford@example.com",
+      "status": "active",
+      "groups": [
+        "grp-support"
+      ]
+    },
+    {
+      "id": "u1011",
+      "username": "kliu",
+      "employeeId": "1011",
+      "firstName": "Karen",
+      "lastName": "Liu",
+      "email": "karen.liu@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "u1015",
+      "username": "ogrant",
+      "employeeId": "1015",
+      "firstName": "Olivia",
+      "lastName": "Grant",
+      "email": "olivia.grant@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "u1017",
+      "username": "qfoster",
+      "employeeId": "1017",
+      "firstName": "Quinn",
+      "lastName": "Foster",
+      "email": "quinn.foster@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "u1030",
+      "username": "dkowalski",
+      "employeeId": "1030",
+      "firstName": "Daniel",
+      "lastName": "Kowalski",
+      "email": "daniel.kowalski@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers",
+        "grp-support"
+      ]
+    },
+    {
+      "id": "u1023",
+      "username": "wscott",
+      "employeeId": "1023",
+      "firstName": "William",
+      "lastName": "Scott",
+      "email": "william.scott@example.com",
+      "status": "disabled",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "svc01",
+      "username": "svc-ci-bot",
+      "employeeId": "",
+      "firstName": "CI",
+      "lastName": "Bot",
+      "email": "ci-bot@example.com",
+      "status": "active",
+      "groups": [
+        "grp-developers"
+      ]
+    },
+    {
+      "id": "u1009",
+      "username": "isantos",
+      "employeeId": "1009",
+      "firstName": "Isabel",
+      "lastName": "Santos",
+      "email": "isabel.santos@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "u1024",
+      "username": "xbell",
+      "employeeId": "1024",
+      "firstName": "Xavier",
+      "lastName": "Bell",
+      "email": "xavier.bell@example.com",
+      "status": "active",
+      "groups": [
+        "grp-viewers"
+      ]
+    },
+    {
+      "id": "u1008",
+      "username": "hwalsh",
+      "employeeId": "1008",
+      "firstName": "Henry",
+      "lastName": "Walsh",
+      "email": "henry.walsh@example.com",
+      "status": "active",
+      "groups": [
+        "grp-support"
+      ]
+    }
+  ]
+}

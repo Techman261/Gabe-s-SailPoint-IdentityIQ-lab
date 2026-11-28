@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Lab LDAP Cleanup Bogus Groups">
+  <Description>Deletes the posixgroup/nisNetgroup ManagedAttributes that the first Lab LDAP group aggregation created from user entries.</Description>
+  <Source>
+import sailpoint.object.*;
+import sailpoint.api.Terminator;
+QueryOptions qo = new QueryOptions();
+qo.addFilter(Filter.eq("application.name", "Lab LDAP"));
+qo.addFilter(Filter.in("type", Arrays.asList(new String[]{"posixgroup", "nisNetgroup"})));
+List objs = context.getObjects(ManagedAttribute.class, qo);
+Terminator t = new Terminator(context);
+int n = 0;
+for (Object o : objs) { t.deleteObject((ManagedAttribute) o); n++; }
+context.commitTransaction();
+return "deleted " + n + " bogus ManagedAttributes";
+</Source>
+</Rule>

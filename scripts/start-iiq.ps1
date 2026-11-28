@@ -1,0 +1,22 @@
+# Starts the local IdentityIQ lab, each in its own window: MySQL, Tomcat, DevTrack API, Lab LDAP.
+# Stop: Ctrl+C the Lab LDAP and DevTrack windows, close the Tomcat window (or run its bin\shutdown.bat), then
+#   & 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqladmin.exe' -u root --host=127.0.0.1 shutdown
+$base = 'C:\Users\Techg\SailPoint'
+Start-Process 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe' -ArgumentList "--defaults-file=$base\mysql\my.ini", '--console'
+Start-Sleep 5
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.12'
+$env:CATALINA_HOME = "$base\apache-tomcat-9.0.118"
+Start-Process "$base\apache-tomcat-9.0.118\bin\catalina.bat" -ArgumentList 'run'
+# DevTrack mock REST API used by the "DevTrack" Web Services application
+Start-Process python -ArgumentList '-I', "$base\mockapi\devtrack_api.py"
+# Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
+# Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
+$ldapCfg = @{}
+Get-Content "$base\ldap\ldap.cfg" | Where-Object { $_ -match '^\s*([^#=]+?)\s*=\s*(.*)$' } | ForEach-Object { $ldapCfg[$Matches[1]] = $Matches[2] }
+$ldapArgs = @('-cp', "`"$base\ldap\lib\unboundid-ldapsdk-7.0.6.jar`"", 'com.unboundid.ldap.listener.InMemoryDirectoryServerTool',
+    '--baseDN', 'dc=lab,dc=local', '--port', '1389', '--ldifFile', "`"$base\ldap\lab-directory.ldif`"",
+    '--additionalBindDN', "`"$($ldapCfg['bindDN'])`"", '--additionalBindPassword', "`"$($ldapCfg['bindPassword'])`"",
+    '--accessLogToStandardOut')
+foreach ($op in 'add', 'compare', 'delete', 'extended', 'modify', 'modify-dn', 'search') { $ldapArgs += @('--authenticationRequiredOperationType', $op) }
+Start-Process "$env:JAVA_HOME\bin\java.exe" -ArgumentList $ldapArgs
+Write-Host 'IdentityIQ takes ~2-3 minutes to deploy: http://localhost:8080/identityiq/login.jsf'

@@ -1,0 +1,359 @@
+dn: dc=lab,dc=local
+objectClass: top
+objectClass: domain
+dc: lab
+
+dn: ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Groups
+
+dn: uid=amorgan,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: amorgan
+cn: Alice Morgan
+givenName: Alice
+sn: Morgan
+displayName: Alice Morgan
+mail: alice.morgan@example.com
+employeeNumber: 1001
+departmentNumber: Executive
+title: Chief Executive Officer
+l: New York
+userPassword: CHANGE_ME
+
+dn: uid=bchen,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: bchen
+cn: Brian Chen
+givenName: Brian
+sn: Chen
+displayName: Brian Chen
+mail: brian.chen@example.com
+employeeNumber: 1002
+departmentNumber: IT
+title: IT Director
+l: New York
+userPassword: CHANGE_ME
+
+dn: uid=cruiz,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: cruiz
+cn: Carla Ruiz
+givenName: Carla
+sn: Ruiz
+displayName: Carla Ruiz
+mail: carla.ruiz@example.com
+employeeNumber: 1003
+departmentNumber: Finance
+title: Finance Manager
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=dokafor,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: dokafor
+cn: David Okafor
+givenName: David
+sn: Okafor
+displayName: David Okafor
+mail: david.okafor@example.com
+employeeNumber: 1004
+departmentNumber: IT
+title: Systems Engineer
+l: New York
+userPassword: CHANGE_ME
+
+dn: uid=enovak,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: enovak
+cn: Emma Novak
+givenName: Emma
+sn: Novak
+displayName: Emma Novak
+mail: emma.novak@example.com
+employeeNumber: 1005
+departmentNumber: IT
+title: Security Analyst
+l: Austin
+userPassword: CHANGE_ME
+
+dn: uid=fpatel,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: fpatel
+cn: Frank Patel
+givenName: Frank
+sn: Patel
+displayName: Frank Patel
+mail: frank.patel@example.com
+employeeNumber: 1006
+departmentNumber: Finance
+title: Accountant
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=gkim,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: gkim
+cn: Grace Kim
+givenName: Grace
+sn: Kim
+displayName: Grace Kim
+mail: grace.kim@example.com
+employeeNumber: 1007
+departmentNumber: Finance
+title: Payroll Specialist
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=hwalsh,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: hwalsh
+cn: Henry Walsh
+givenName: Henry
+sn: Walsh
+displayName: Henry Walsh
+mail: henry.walsh@example.com
+employeeNumber: 1008
+departmentNumber: HR
+title: HR Manager
+l: Austin
+userPassword: CHANGE_ME
+
+dn: uid=isantos,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: isantos
+cn: Isabel Santos
+givenName: Isabel
+sn: Santos
+displayName: Isabel Santos
+mail: isabel.santos@example.com
+employeeNumber: 1009
+departmentNumber: HR
+title: Recruiter
+l: Austin
+userPassword: CHANGE_ME
+
+dn: uid=kliu,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: kliu
+cn: Karen Liu
+givenName: Karen
+sn: Liu
+displayName: Karen Liu
+mail: karen.liu@example.com
+employeeNumber: 1011
+departmentNumber: Sales
+title: Sales Director
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=lortega,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: lortega
+cn: Luis Ortega
+givenName: Luis
+sn: Ortega
+displayName: Luis Ortega
+mail: luis.ortega@example.com
+employeeNumber: 1012
+departmentNumber: Sales
+title: Account Executive
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=ogrant,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: ogrant
+cn: Olivia Grant
+givenName: Olivia
+sn: Grant
+displayName: Olivia Grant
+mail: olivia.grant@example.com
+employeeNumber: 1015
+departmentNumber: Marketing
+title: Marketing Manager
+l: New York
+userPassword: CHANGE_ME
+
+dn: uid=radams,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: radams
+cn: Rachel Adams
+givenName: Rachel
+sn: Adams
+displayName: Rachel Adams
+mail: rachel.adams@example.com
+employeeNumber: 1018
+departmentNumber: IT
+title: Network Engineer
+l: New York
+userPassword: CHANGE_ME
+
+dn: uid=vprice,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: vprice
+cn: Vanessa Price
+givenName: Vanessa
+sn: Price
+displayName: Vanessa Price
+mail: vanessa.price@example.com
+employeeNumber: 1022
+departmentNumber: Finance
+title: Financial Analyst
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=wscott,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: wscott
+cn: William Scott
+givenName: William
+sn: Scott
+displayName: William Scott
+mail: william.scott@example.com
+employeeNumber: 1023
+departmentNumber: Finance
+title: Accounts Payable Clerk
+l: Chicago
+userPassword: CHANGE_ME
+
+dn: uid=xbell,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: xbell
+cn: Xavier Bell
+givenName: Xavier
+sn: Bell
+displayName: Xavier Bell
+mail: xavier.bell@example.com
+employeeNumber: 1024
+departmentNumber: HR
+title: HR Generalist
+l: Austin
+userPassword: CHANGE_ME
+
+dn: uid=svc-backup,ou=People,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: svc-backup
+cn: Backup Service
+sn: Service
+displayName: Backup Service
+mail: svc-backup@example.com
+title: Service Account
+userPassword: CHANGE_ME
+
+dn: cn=VPN Users,ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: VPN Users
+description: Remote access VPN
+member: uid=amorgan,ou=People,dc=lab,dc=local
+member: uid=bchen,ou=People,dc=lab,dc=local
+member: uid=cruiz,ou=People,dc=lab,dc=local
+member: uid=dokafor,ou=People,dc=lab,dc=local
+member: uid=enovak,ou=People,dc=lab,dc=local
+member: uid=fpatel,ou=People,dc=lab,dc=local
+member: uid=gkim,ou=People,dc=lab,dc=local
+member: uid=hwalsh,ou=People,dc=lab,dc=local
+member: uid=isantos,ou=People,dc=lab,dc=local
+member: uid=kliu,ou=People,dc=lab,dc=local
+member: uid=lortega,ou=People,dc=lab,dc=local
+member: uid=ogrant,ou=People,dc=lab,dc=local
+member: uid=radams,ou=People,dc=lab,dc=local
+member: uid=vprice,ou=People,dc=lab,dc=local
+member: uid=wscott,ou=People,dc=lab,dc=local
+member: uid=xbell,ou=People,dc=lab,dc=local
+
+dn: cn=IT Admins,ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: IT Admins
+description: Domain and server administrators
+member: uid=bchen,ou=People,dc=lab,dc=local
+member: uid=enovak,ou=People,dc=lab,dc=local
+member: uid=svc-backup,ou=People,dc=lab,dc=local
+
+dn: cn=Finance Share,ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: Finance Share
+description: Read/write access to the Finance file share
+member: uid=cruiz,ou=People,dc=lab,dc=local
+member: uid=fpatel,ou=People,dc=lab,dc=local
+member: uid=gkim,ou=People,dc=lab,dc=local
+member: uid=vprice,ou=People,dc=lab,dc=local
+member: uid=wscott,ou=People,dc=lab,dc=local
+member: uid=amorgan,ou=People,dc=lab,dc=local
+
+dn: cn=HR Portal,ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: HR Portal
+description: Access to the HR self-service admin portal
+member: uid=hwalsh,ou=People,dc=lab,dc=local
+member: uid=isantos,ou=People,dc=lab,dc=local
+member: uid=xbell,ou=People,dc=lab,dc=local
+
+dn: cn=Sales CRM,ou=Groups,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: Sales CRM
+description: Sales CRM users
+member: uid=kliu,ou=People,dc=lab,dc=local
+member: uid=lortega,ou=People,dc=lab,dc=local

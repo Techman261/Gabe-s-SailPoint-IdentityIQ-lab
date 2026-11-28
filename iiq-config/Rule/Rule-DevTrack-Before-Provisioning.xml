@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="DevTrack - Before Provisioning" type="BeforeProvisioning">
+  <Description>DevTrack: normalise username/email on create, add the baseline Viewers group to new accounts, and log each request.</Description>
+  <Signature returnType="void">
+    <Inputs>
+      <Argument name="log" type="org.apache.commons.logging.Log"/>
+      <Argument name="context" type="sailpoint.api.SailPointContext"/>
+      <Argument name="plan" type="sailpoint.object.ProvisioningPlan"/>
+      <Argument name="application" type="sailpoint.object.Application"/>
+    </Inputs>
+  </Signature>
+  <Source>
+import sailpoint.object.ProvisioningPlan;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+
+String BASELINE_GROUP = "grp-viewers";
+
+void normalise(AccountRequest ar, String attr) {
+    AttributeRequest req = ar.getAttributeRequest(attr);
+    if (req != null &amp;&amp; req.getValue() instanceof String) {
+        String v = ((String) req.getValue()).trim().toLowerCase();
+        req.setValue(v);
+    }
+}
+
+if (plan == null || plan.getAccountRequests() == null) return;
+
+String who = (plan.getIdentity() != null) ? plan.getIdentity().getName() : "(no identity)";
+for (AccountRequest ar : plan.getAccountRequests()) {
+    if (!application.getName().equals(ar.getApplicationName())) continue;
+
+    if (AccountRequest.Operation.Create.equals(ar.getOperation())) {
+        normalise(ar, "username");
+        normalise(ar, "email");
+        if (ar.getAttributeRequest("groups") == null) {
+            ar.add(new AttributeRequest("groups", ProvisioningPlan.Operation.Add, BASELINE_GROUP));
+            log.info("DevTrack BeforeProvisioning: added baseline group " + BASELINE_GROUP + " for " + who);
+        }
+    }
+
+    StringBuilder attrs = new StringBuilder();
+    if (ar.getAttributeRequests() != null) {
+        for (AttributeRequest req : ar.getAttributeRequests()) {
+            attrs.append(req.getName()).append(' ').append(req.getOperation()).append(' ').append(req.getValue()).append("; ");
+        }
+    }
+    log.info("DevTrack BeforeProvisioning: " + ar.getOperation() + " for " + who
+             + " (account " + ar.getNativeIdentity() + ") " + attrs);
+}
+</Source>
+</Rule>

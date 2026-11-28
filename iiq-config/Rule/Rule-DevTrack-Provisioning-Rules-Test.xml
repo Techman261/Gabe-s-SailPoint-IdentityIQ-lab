@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="DevTrack Provisioning Rules Test">
+  <Description>Lab test: creates a DevTrack account for Xavier Bell with NO group, to exercise the Before/After Provisioning rules.</Description>
+  <Source>
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.api.Provisioner;
+
+Identity id = context.getObjectByName(Identity.class, "Xavier Bell");
+ProvisioningPlan plan = new ProvisioningPlan();
+plan.setIdentity(id);
+plan.add(new AccountRequest(AccountRequest.Operation.Create, "DevTrack", null, null));
+Provisioner prov = new Provisioner(context);
+ProvisioningProject project = prov.compile(plan);
+prov.execute(project);
+return "submitted create for Xavier Bell (no groups requested)";
+</Source>
+</Rule>

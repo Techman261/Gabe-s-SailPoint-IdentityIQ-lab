@@ -1,0 +1,4 @@
+# Copy to devtrack_api.cfg and set your own lab values.
+[auth]
+username = iiq-svc
+password = CHANGE_ME

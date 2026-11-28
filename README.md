@@ -1,0 +1,47 @@
+# Gabe's SailPoint IdentityIQ Lab
+
+Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with three connected applications, Lifecycle Manager, provisioning rules and a lab plugin. Snapshot taken 2026-11-28.
+
+> **No secrets and no SailPoint product files are in this repo.** Passwords are replaced with `CHANGE_ME`. The IdentityIQ WAR/JARs, the database dump and course material are not included: SailPoint software is licensed, and a database dump holds credentials that can be recovered.
+
+## What's here
+
+| Folder | Contents |
+| --- | --- |
+| `iiq-config/Application` | HR Employees (Delimited File, authoritative), DevTrack (Web Services, read-write, 10 operations + create policy + before/after provisioning rules), Lab LDAP (OpenLDAP - Direct) |
+| `iiq-config/Rule` | `HR - Inactive From Status`, `DevTrack - Before Provisioning`, `DevTrack - After Provisioning`, plus three lab test rules |
+| `iiq-config/CorrelationConfig` | Account correlation by Employee ID for each application |
+| `iiq-config/ObjectConfig` | Identity mappings: names, email, Employee ID, department, location, job title, manager, inactive |
+| `iiq-config/TaskDefinition` | Aggregation tasks for all three applications |
+| `lab-sources/hr` | `HR_Employees.csv`: 30 made-up employees (authoritative feed) |
+| `lab-sources/devtrack` | DevTrack mock REST API (Python, port 8095) and its data |
+| `lab-sources/ldap` | Lab directory LDIF (17 users, 5 groups) for the UnboundID in-memory LDAP server (port 1389) |
+| `plugins/LabImpersonation` | Source of the lab Impersonation plugin (REST resource, page, banner snippet) |
+| `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack API, Lab LDAP), MySQL `my.ini`, provisioning-ops XML builder |
+
+All people and data are fictional (`example.com` addresses).
+
+## Restore onto a fresh IdentityIQ 8.5
+
+1. Install IdentityIQ 8.5 (your licensed WAR) on Tomcat 9 with a MySQL 8.4 database, import `init.xml` and, for access requests, `init-lcm.xml`. MySQL 8.4 needs `mysql_native_password=ON` (see `scripts/mysql/my.ini`).
+2. Set the lab credentials:
+    - copy `lab-sources/devtrack/devtrack_api.cfg.example` to `devtrack_api.cfg` and `lab-sources/ldap/ldap.cfg.example` to `ldap.cfg`, then choose passwords;
+    - replace `CHANGE_ME` in `lab-sources/ldap/lab-directory.ldif` (test users' password).
+3. Start the data sources: `python -I lab-sources/devtrack/devtrack_api.py`, and the LDAP server as in `scripts/start-iiq.ps1` (needs `unboundid-ldapsdk-7.0.6.jar` from Maven Central).
+4. Import the configuration in `iiq console`, in this order:
+    1. `iiq-config/Rule/*`
+    2. `iiq-config/CorrelationConfig/*`
+    3. `iiq-config/Application/*`
+    4. `iiq-config/ObjectConfig/ObjectConfig-Identity.xml`
+    5. `iiq-config/TaskDefinition/*`
+
+    Example: `import iiq-config/Rule/Rule-HR-Inactive-From-Status.xml`
+5. In the UI, open DevTrack and Lab LDAP → Configuration → enter the passwords you chose in step 2 → **Test Connection** → Save. Edit the HR Employees file path to where the CSV lives.
+6. Run the tasks from Setup → Tasks: HR Employees Aggregation, Refresh Identity Cube, then each Group Aggregation followed by its Account Aggregation.
+7. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
+
+## Notes
+
+- Run tasks from **Setup → Tasks**, not with `run` in `iiq console`: the console quits and kills the task.
+- Lab LDAP's account search base must stay at `dc=lab,dc=local`, because the connector looks for group memberships under the account base.
+- Access requests show Complete only after **Perform Identity Request Maintenance** runs (2:00 AM daily).
