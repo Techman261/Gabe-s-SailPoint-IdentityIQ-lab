@@ -1,35 +1,35 @@
-employeeId,firstName,lastName,displayName,email,department,title,location,manager,status
-1001,Alice,Morgan,Alice Morgan,alice.morgan@example.com,Executive,Chief Executive Officer,New York,,Active
-1002,Brian,Chen,Brian Chen,brian.chen@example.com,IT,IT Director,New York,1000,Active
-1003,Carla,Ruiz,Carla Ruiz,carla.ruiz@example.com,Finance,Finance Manager,Chicago,1001,Active
-1004,David,Okafor,David Okafor,david.okafor@example.com,IT,Systems Engineer,New York,1000,Active
-1005,Emma,Novak,Emma Novak,emma.novak@example.com,IT,Security Analyst,Austin,1000,Active
-1006,Frank,Patel,Frank Patel,frank.patel@example.com,Finance,Accountant,Chicago,1003,Active
-1007,Grace,Kim,Grace Kim,grace.kim@example.com,Finance,Payroll Specialist,Chicago,1003,Active
-1008,Henry,Walsh,Henry Walsh,henry.walsh@example.com,HR,HR Manager,Austin,1001,Active
-1009,Isabel,Santos,Isabel Santos,isabel.santos@example.com,HR,Recruiter,Austin,1008,Active
-1010,Jack,Turner,Jack Turner,jack.turner@example.com,IT,Help Desk Technician,New York,1002,Inactive
-1011,Karen,Liu,Karen Liu,karen.liu@example.com,Sales,Sales Director,Chicago,1001,Active
-1012,Luis,Ortega,Luis Ortega,luis.ortega@example.com,Sales,Account Executive,Chicago,1011,Active
-1013,Maya,Johnson,Maya Johnson,maya.johnson@example.com,Sales,Account Executive,New York,1011,Active
-1014,Nathan,Brooks,Nathan Brooks,nathan.brooks@example.com,Sales,Sales Representative,Austin,1011,Active
-1015,Olivia,Grant,Olivia Grant,olivia.grant@example.com,Marketing,Marketing Manager,New York,1001,Active
-1016,Paul,Reyes,Paul Reyes,paul.reyes@example.com,Marketing,Content Strategist,New York,1015,Active
-1017,Quinn,Foster,Quinn Foster,quinn.foster@example.com,Marketing,Graphic Designer,Austin,1015,Active
-1018,Rachel,Adams,Rachel Adams,rachel.adams@example.com,IT,Network Engineer,New York,1002,Active
-1019,Samuel,Wright,Samuel Wright,samuel.wright@example.com,IT,Database Administrator,Chicago,1002,Active
-1020,Tara,Nguyen,Tara Nguyen,tara.nguyen@example.com,IT,Software Developer,Austin,1002,Active
-1021,Umar,Haddad,Umar Haddad,umar.haddad@example.com,IT,Cloud Engineer,Austin,1002,Active
-1022,Vanessa,Price,Vanessa Price,vanessa.price@example.com,Finance,Financial Analyst,Chicago,1003,Active
-1023,William,Scott,William Scott,william.scott@example.com,Finance,Accounts Payable Clerk,Chicago,1003,Inactive
-1024,Xavier,Bell,Xavier Bell,xavier.bell@example.com,HR,HR Generalist,Austin,1008,Active
-1025,Yasmin,Ali,Yasmin Ali,yasmin.ali@example.com,HR,Benefits Coordinator,New York,1008,Active
-1026,Zachary,Cole,Zachary Cole,zachary.cole@example.com,Sales,Sales Representative,New York,1011,Active
-1027,Amelia,Hughes,Amelia Hughes,amelia.hughes@example.com,Marketing,Marketing Coordinator,Chicago,1015,Active
-1028,Benjamin,Ford,Benjamin Ford,benjamin.ford@example.com,IT,Help Desk Technician,Chicago,1002,Active
-1029,Chloe,Bennett,Chloe Bennett,chloe.bennett@example.com,Finance,Auditor,New York,1003,Active
-1030,Daniel,Kowalski,Daniel Kowalski,daniel.kowalski@example.com,Sales,Sales Representative,Chicago,1011,Inactive
-1000,Gabe,Itegbe,Gabe Itegbe,gabe.itegbe@example.com,Executive,Senior Director Cybersecurity,Washington D.C,1001,Active
-1031,Brandi,Edwards,Brandi Edwards,brandi.edwards@example.com,IT,Manager Cybersecurity,Dallas,1000,Active
-1032,Thomas,Whitaker,Thomas Whitaker,thomas.whitaker@example.com,IT,Lead Engineer Cybersecurity,St. Louis,1000,Active
-1033,Paul,Nelson,Paul Nelson,paul.nelson@example.com,IT,Senior System Engineer,Houston,1000,Active
+employeeId,firstName,lastName,displayName,email,department,title,location,manager,status,startDate,endDate,username,phone
+1001,Alice,Morgan,Alice Morgan,alice.morgan@example.com,Executive,Chief Executive Officer,New York,,Active,2015-03-02,,amorgan,+1-212-555-0100
+1002,Brian,Chen,Brian Chen,brian.chen@example.com,IT,IT Director,New York,1000,Active,2020-11-23,,bchen,+1-212-555-0101
+1003,Carla,Ruiz,Carla Ruiz,carla.ruiz@example.com,Finance,Finance Manager,Chicago,1001,Active,2017-04-07,,cruiz,+1-312-555-0102
+1004,David,Okafor,David Okafor,david.okafor@example.com,IT,Systems Engineer,New York,1000,Active,2024-09-18,,dokafor,+1-212-555-0103
+1005,Emma,Novak,Emma Novak,emma.novak@example.com,IT,Security Analyst,Austin,1000,Active,2021-02-02,,enovak,+1-512-555-0104
+1006,Frank,Patel,Frank Patel,frank.patel@example.com,Finance,Accountant,Chicago,1003,Active,2018-07-13,,fpatel,+1-312-555-0105
+1007,Grace,Kim,Grace Kim,grace.kim@example.com,Finance,Payroll Specialist,Chicago,1003,Active,2025-12-24,,gkim,+1-312-555-0106
+1008,Henry,Walsh,Henry Walsh,henry.walsh@example.com,HR,HR Manager,Austin,1001,Active,2022-05-08,,hwalsh,+1-512-555-0107
+1009,Isabel,Santos,Isabel Santos,isabel.santos@example.com,HR,Recruiter,Austin,1008,Active,2019-10-19,,isantos,+1-512-555-0108
+1010,Jack,Turner,Jack Turner,jack.turner@example.com,IT,Help Desk Technician,New York,1002,Inactive,2016-03-03,2026-10-31,jturner,+1-212-555-0109
+1011,Karen,Liu,Karen Liu,karen.liu@example.com,Sales,Sales Director,Chicago,1001,Active,2023-08-14,,kliu,+1-312-555-0110
+1012,Luis,Ortega,Luis Ortega,luis.ortega@example.com,Sales,Account Executive,Chicago,1011,Active,2020-01-25,,lortega,+1-312-555-0111
+1013,Maya,Johnson,Maya Johnson,maya.johnson@example.com,Sales,Account Executive,New York,1011,Active,2017-06-09,,mjohnson,+1-212-555-0112
+1014,Nathan,Brooks,Nathan Brooks,nathan.brooks@example.com,Sales,Sales Representative,Austin,1011,Active,2024-11-20,,nbrooks,+1-512-555-0113
+1015,Olivia,Grant,Olivia Grant,olivia.grant@example.com,Marketing,Marketing Manager,New York,1001,Active,2021-04-04,,ogrant,+1-212-555-0114
+1016,Paul,Reyes,Paul Reyes,paul.reyes@example.com,Marketing,Content Strategist,New York,1015,Active,2018-09-15,,preyes,+1-212-555-0115
+1017,Quinn,Foster,Quinn Foster,quinn.foster@example.com,Marketing,Graphic Designer,Austin,1015,Active,2025-02-26,,qfoster,+1-512-555-0116
+1018,Rachel,Adams,Rachel Adams,rachel.adams@example.com,IT,Network Engineer,New York,1002,Active,2022-07-10,,radams,+1-212-555-0117
+1019,Samuel,Wright,Samuel Wright,samuel.wright@example.com,IT,Database Administrator,Chicago,1002,Active,2019-12-21,,swright,+1-312-555-0118
+1020,Tara,Nguyen,Tara Nguyen,tara.nguyen@example.com,IT,Software Developer,Austin,1002,Active,2016-05-05,,tnguyen,+1-512-555-0119
+1021,Umar,Haddad,Umar Haddad,umar.haddad@example.com,IT,Cloud Engineer,Austin,1002,Active,2023-10-16,,uhaddad,+1-512-555-0120
+1022,Vanessa,Price,Vanessa Price,vanessa.price@example.com,Finance,Financial Analyst,Chicago,1003,Active,2020-03-27,,vprice,+1-312-555-0121
+1023,William,Scott,William Scott,william.scott@example.com,Finance,Accounts Payable Clerk,Chicago,1003,Inactive,2017-08-11,2026-09-30,wscott,+1-312-555-0122
+1024,Xavier,Bell,Xavier Bell,xavier.bell@example.com,HR,HR Generalist,Austin,1008,Active,2024-01-22,,xbell,+1-512-555-0123
+1025,Yasmin,Ali,Yasmin Ali,yasmin.ali@example.com,HR,Benefits Coordinator,New York,1008,Active,2021-06-06,,yali,+1-212-555-0124
+1026,Zachary,Cole,Zachary Cole,zachary.cole@example.com,Sales,Sales Representative,New York,1011,Active,2018-11-17,,zcole,+1-212-555-0125
+1027,Amelia,Hughes,Amelia Hughes,amelia.hughes@example.com,Marketing,Marketing Coordinator,Chicago,1015,Active,2025-04-01,,ahughes,+1-312-555-0126
+1028,Benjamin,Ford,Benjamin Ford,benjamin.ford@example.com,IT,Help Desk Technician,Chicago,1002,Active,2022-09-12,,bford,+1-312-555-0127
+1029,Chloe,Bennett,Chloe Bennett,chloe.bennett@example.com,Finance,Auditor,New York,1003,Active,2019-02-23,,cbennett,+1-212-555-0128
+1030,Daniel,Kowalski,Daniel Kowalski,daniel.kowalski@example.com,Sales,Sales Representative,Chicago,1011,Inactive,2016-07-07,2026-11-14,dkowalski,+1-312-555-0129
+1000,Gabe,Itegbe,Gabe Itegbe,gabe.itegbe@example.com,Executive,Senior Director Cybersecurity,Washington D.C,1001,Active,2026-11-16,,gitegbe,+1-202-555-0130
+1031,Brandi,Edwards,Brandi Edwards,brandi.edwards@example.com,IT,Manager Cybersecurity,Dallas,1000,Active,2026-11-23,,bedwards,+1-214-555-0131
+1032,Thomas,Whitaker,Thomas Whitaker,thomas.whitaker@example.com,IT,Lead Engineer Cybersecurity,St. Louis,1000,Active,2026-11-23,,twhitaker,+1-314-555-0132
+1033,Paul,Nelson,Paul Nelson,paul.nelson@example.com,IT,Senior System Engineer,Houston,1000,Active,2026-11-30,,pnelson,+1-713-555-0133

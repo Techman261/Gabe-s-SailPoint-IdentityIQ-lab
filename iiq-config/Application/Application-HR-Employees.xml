@@ -10,12 +10,12 @@
       <entry key="PrivateKeyFilePath"/>
       <entry key="acctAggregationEnd">
         <value>
-          <Date>1795835176603</Date>
+          <Date>1795920344548</Date>
         </value>
       </entry>
       <entry key="acctAggregationStart">
         <value>
-          <Date>1795835113320</Date>
+          <Date>1795920340410</Date>
         </value>
       </entry>
       <entry key="afterProvisioningRule"/>
@@ -102,35 +102,27 @@
   </Owner>
   <Schemas>
     <Schema displayAttribute="displayName" identityAttribute="employeeId" instanceAttribute="" nativeObjectType="account" objectType="account" permissionsRemediationModificationType="None">
-      <AttributeDefinition name="employeeId" type="string">
-        <Description/>
+      <AttributeDefinition name="employeeId" type="string"/>
+      <AttributeDefinition name="firstName" type="string"/>
+      <AttributeDefinition name="lastName" type="string"/>
+      <AttributeDefinition name="displayName" type="string"/>
+      <AttributeDefinition name="email" type="string"/>
+      <AttributeDefinition name="department" type="string"/>
+      <AttributeDefinition name="title" type="string"/>
+      <AttributeDefinition name="location" type="string"/>
+      <AttributeDefinition name="manager" type="string"/>
+      <AttributeDefinition name="status" type="string"/>
+      <AttributeDefinition name="startDate" type="string">
+        <Description>Employment start date (YYYY-MM-DD)</Description>
       </AttributeDefinition>
-      <AttributeDefinition name="firstName" type="string">
-        <Description/>
+      <AttributeDefinition name="endDate" type="string">
+        <Description>Employment end date (YYYY-MM-DD), blank if active</Description>
       </AttributeDefinition>
-      <AttributeDefinition name="lastName" type="string">
-        <Description/>
+      <AttributeDefinition name="username" type="string">
+        <Description>HR-assigned username</Description>
       </AttributeDefinition>
-      <AttributeDefinition name="displayName" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="email" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="department" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="title" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="location" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="manager" type="string">
-        <Description/>
-      </AttributeDefinition>
-      <AttributeDefinition name="status" type="string">
-        <Description/>
+      <AttributeDefinition name="phone" type="string">
+        <Description>Work phone number</Description>
       </AttributeDefinition>
     </Schema>
   </Schemas>

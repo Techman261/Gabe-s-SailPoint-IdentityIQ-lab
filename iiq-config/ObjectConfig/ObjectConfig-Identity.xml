@@ -140,4 +140,32 @@
       </ApplicationRef>
     </AttributeSource>
   </ObjectAttribute>
+  <ObjectAttribute displayName="Start Date" editMode="ReadOnly" extendedNumber="5" name="startDate" type="string">
+    <AttributeSource name="startDate">
+      <ApplicationRef>
+        <Reference class="sailpoint.object.Application" name="HR Employees"/>
+      </ApplicationRef>
+    </AttributeSource>
+  </ObjectAttribute>
+  <ObjectAttribute displayName="End Date" editMode="ReadOnly" extendedNumber="6" name="endDate" type="string">
+    <AttributeSource name="endDate">
+      <ApplicationRef>
+        <Reference class="sailpoint.object.Application" name="HR Employees"/>
+      </ApplicationRef>
+    </AttributeSource>
+  </ObjectAttribute>
+  <ObjectAttribute displayName="Username" editMode="ReadOnly" extendedNumber="7" name="hrUsername" type="string">
+    <AttributeSource name="username">
+      <ApplicationRef>
+        <Reference class="sailpoint.object.Application" name="HR Employees"/>
+      </ApplicationRef>
+    </AttributeSource>
+  </ObjectAttribute>
+  <ObjectAttribute displayName="Phone Number" editMode="ReadOnly" extendedNumber="8" name="phone" type="string">
+    <AttributeSource name="phone">
+      <ApplicationRef>
+        <Reference class="sailpoint.object.Application" name="HR Employees"/>
+      </ApplicationRef>
+    </AttributeSource>
+  </ObjectAttribute>
 </ObjectConfig>
