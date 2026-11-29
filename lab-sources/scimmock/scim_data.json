@@ -1,0 +1,770 @@
+{
+  "users": [
+    {
+      "id": "00000000-0000-0000-0000-0000000003e8",
+      "userName": "gabe.itegbe@example.com",
+      "name": {
+        "formatted": "Gabe Itegbe",
+        "givenName": "Gabe",
+        "familyName": "Itegbe"
+      },
+      "displayName": "Gabe Itegbe",
+      "title": "Senior Director Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "gabe.itegbe@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-202-555-0130",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1000",
+        "department": "Executive",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e9",
+          "displayName": "Alice Morgan"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003e9",
+      "userName": "alice.morgan@example.com",
+      "name": {
+        "formatted": "Alice Morgan",
+        "givenName": "Alice",
+        "familyName": "Morgan"
+      },
+      "displayName": "Alice Morgan",
+      "title": "Chief Executive Officer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "alice.morgan@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-212-555-0100",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1001",
+        "department": "Executive",
+        "organization": "Lab Corp"
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ea",
+      "userName": "brian.chen@example.com",
+      "name": {
+        "formatted": "Brian Chen",
+        "givenName": "Brian",
+        "familyName": "Chen"
+      },
+      "displayName": "Brian Chen",
+      "title": "IT Director",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "brian.chen@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-212-555-0101",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1002",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003eb",
+      "userName": "carla.ruiz@example.com",
+      "name": {
+        "formatted": "Carla Ruiz",
+        "givenName": "Carla",
+        "familyName": "Ruiz"
+      },
+      "displayName": "Carla Ruiz",
+      "title": "Finance Manager",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "carla.ruiz@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-312-555-0102",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1003",
+        "department": "Finance",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e9",
+          "displayName": "Alice Morgan"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ec",
+      "userName": "david.okafor@example.com",
+      "name": {
+        "formatted": "David Okafor",
+        "givenName": "David",
+        "familyName": "Okafor"
+      },
+      "displayName": "David Okafor",
+      "title": "Systems Engineer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "david.okafor@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-212-555-0103",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1004",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ed",
+      "userName": "emma.novak@example.com",
+      "name": {
+        "formatted": "Emma Novak",
+        "givenName": "Emma",
+        "familyName": "Novak"
+      },
+      "displayName": "Emma Novak",
+      "title": "Security Analyst",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "emma.novak@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-512-555-0104",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1005",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f0",
+      "userName": "henry.walsh@example.com",
+      "name": {
+        "formatted": "Henry Walsh",
+        "givenName": "Henry",
+        "familyName": "Walsh"
+      },
+      "displayName": "Henry Walsh",
+      "title": "HR Manager",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "henry.walsh@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-512-555-0107",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1008",
+        "department": "HR",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e9",
+          "displayName": "Alice Morgan"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f3",
+      "userName": "karen.liu@example.com",
+      "name": {
+        "formatted": "Karen Liu",
+        "givenName": "Karen",
+        "familyName": "Liu"
+      },
+      "displayName": "Karen Liu",
+      "title": "Sales Director",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "karen.liu@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-312-555-0110",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1011",
+        "department": "Sales",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e9",
+          "displayName": "Alice Morgan"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f7",
+      "userName": "olivia.grant@example.com",
+      "name": {
+        "formatted": "Olivia Grant",
+        "givenName": "Olivia",
+        "familyName": "Grant"
+      },
+      "displayName": "Olivia Grant",
+      "title": "Marketing Manager",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "olivia.grant@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-212-555-0114",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1015",
+        "department": "Marketing",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e9",
+          "displayName": "Alice Morgan"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fa",
+      "userName": "rachel.adams@example.com",
+      "name": {
+        "formatted": "Rachel Adams",
+        "givenName": "Rachel",
+        "familyName": "Adams"
+      },
+      "displayName": "Rachel Adams",
+      "title": "Network Engineer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "rachel.adams@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-212-555-0117",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1018",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003ea",
+          "displayName": "Brian Chen"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fc",
+      "userName": "tara.nguyen@example.com",
+      "name": {
+        "formatted": "Tara Nguyen",
+        "givenName": "Tara",
+        "familyName": "Nguyen"
+      },
+      "displayName": "Tara Nguyen",
+      "title": "Software Developer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "tara.nguyen@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-512-555-0119",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1020",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003ea",
+          "displayName": "Brian Chen"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fe",
+      "userName": "vanessa.price@example.com",
+      "name": {
+        "formatted": "Vanessa Price",
+        "givenName": "Vanessa",
+        "familyName": "Price"
+      },
+      "displayName": "Vanessa Price",
+      "title": "Financial Analyst",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "vanessa.price@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-312-555-0121",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1022",
+        "department": "Finance",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003eb",
+          "displayName": "Carla Ruiz"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ff",
+      "userName": "william.scott@example.com",
+      "name": {
+        "formatted": "William Scott",
+        "givenName": "William",
+        "familyName": "Scott"
+      },
+      "displayName": "William Scott",
+      "title": "Accounts Payable Clerk",
+      "userType": "Employee",
+      "active": false,
+      "emails": [
+        {
+          "value": "william.scott@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-312-555-0122",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1023",
+        "department": "Finance",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003eb",
+          "displayName": "Carla Ruiz"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000407",
+      "userName": "brandi.edwards@example.com",
+      "name": {
+        "formatted": "Brandi Edwards",
+        "givenName": "Brandi",
+        "familyName": "Edwards"
+      },
+      "displayName": "Brandi Edwards",
+      "title": "Manager Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "brandi.edwards@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-214-555-0131",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1031",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000408",
+      "userName": "thomas.whitaker@example.com",
+      "name": {
+        "formatted": "Thomas Whitaker",
+        "givenName": "Thomas",
+        "familyName": "Whitaker"
+      },
+      "displayName": "Thomas Whitaker",
+      "title": "Lead Engineer Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "thomas.whitaker@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-314-555-0132",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1032",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000409",
+      "userName": "paul.nelson@example.com",
+      "name": {
+        "formatted": "Paul Nelson",
+        "givenName": "Paul",
+        "familyName": "Nelson"
+      },
+      "displayName": "Paul Nelson",
+      "title": "Senior System Engineer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "paul.nelson@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "value": "+1-713-555-0133",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+        "employeeNumber": "1033",
+        "department": "IT",
+        "organization": "Lab Corp",
+        "manager": {
+          "value": "00000000-0000-0000-0000-0000000003e8",
+          "displayName": "Gabe Itegbe"
+        }
+      },
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "2b60c164-d07f-404d-bd17-d23832d64059",
+      "userName": "integration-bot@cloudworks.example.com",
+      "name": {
+        "formatted": "Integration Bot",
+        "givenName": "Integration",
+        "familyName": "Bot"
+      },
+      "displayName": "Integration Bot",
+      "title": "Service account",
+      "userType": "Service",
+      "active": true,
+      "emails": [],
+      "phoneNumbers": [],
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {},
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "1ef72f75-d699-4759-a7b9-75fb8d8407f8",
+      "displayName": "CloudWorks Admins",
+      "members": [
+        {
+          "value": "00000000-0000-0000-0000-0000000003e8"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ea"
+        },
+        {
+          "value": "2b60c164-d07f-404d-bd17-d23832d64059"
+        }
+      ],
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "9756b92a-4139-406a-8bed-ef09803f673b",
+      "displayName": "Security Operations",
+      "members": [
+        {
+          "value": "00000000-0000-0000-0000-0000000003e8"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ed"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000407"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000408"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000409"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003f0"
+        }
+      ],
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-29T03:19:53Z"
+    },
+    {
+      "id": "01ee229f-9749-4444-aa8b-ec396692ad05",
+      "displayName": "Engineering Workspace",
+      "members": [
+        {
+          "value": "00000000-0000-0000-0000-0000000003ea"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ec"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fa"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fc"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000409"
+        }
+      ],
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "a387d674-b560-4e73-b1b7-5c60b07a97f1",
+      "displayName": "Finance Workspace",
+      "members": [
+        {
+          "value": "00000000-0000-0000-0000-0000000003e9"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003eb"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fe"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ff"
+        }
+      ],
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "85e8c601-1841-4d78-b1d7-f29536b48962",
+      "displayName": "All Staff",
+      "members": [
+        {
+          "value": "00000000-0000-0000-0000-0000000003e8"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003e9"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ea"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003eb"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ec"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ed"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003f0"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003f3"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003f7"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fa"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fc"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003fe"
+        },
+        {
+          "value": "00000000-0000-0000-0000-0000000003ff"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000407"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000408"
+        },
+        {
+          "value": "00000000-0000-0000-0000-000000000409"
+        }
+      ],
+      "created": "2026-11-28T22:00:00Z",
+      "lastModified": "2026-11-28T22:00:00Z"
+    }
+  ]
+}

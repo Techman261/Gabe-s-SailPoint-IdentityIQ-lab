@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="CloudWorks SCIM Provisioning Test">
+  <Description>Lab test: adds Henry Walsh to the CloudWorks "Security Operations" group through the SCIM 2.0 connector.</Description>
+  <Source>
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.api.Provisioner;
+
+Identity id = context.getObjectByName(Identity.class, "Henry Walsh");
+ProvisioningPlan plan = new ProvisioningPlan();
+plan.setIdentity(id);
+AccountRequest ar = new AccountRequest(AccountRequest.Operation.Modify, "CloudWorks (SCIM 2.0)", null, "00000000-0000-0000-0000-0000000003f0");
+ar.add(new AttributeRequest("groups", ProvisioningPlan.Operation.Add, "9756b92a-4139-406a-8bed-ef09803f673b"));
+plan.add(ar);
+Provisioner prov = new Provisioner(context);
+ProvisioningProject project = prov.compile(plan);
+prov.execute(project);
+StringBuilder sb = new StringBuilder();
+for (Object o : project.getPlans()) {
+    ProvisioningPlan p = (ProvisioningPlan) o;
+    if (p.getAccountRequests() != null) for (Object a : p.getAccountRequests()) {
+        ProvisioningResult r = ((AccountRequest) a).getResult();
+        sb.append(((AccountRequest) a).getApplication()).append(": ").append(r == null ? "committed" : r.getStatus() + " " + r.getErrors()).append("\n");
+    }
+}
+return sb.toString();
+</Source>
+</Rule>

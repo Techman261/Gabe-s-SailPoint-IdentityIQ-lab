@@ -13,6 +13,8 @@ Start-Process python -ArgumentList '-I', "$base\mockapi\devtrack_api.py"
 Start-Process python -ArgumentList '-I', "$base\helptrack\helptrack_api.py"
 # Okta lab mock (Okta-compatible /api/v1 on port 8097) used by the "Lab Okta" application
 Start-Process python -ArgumentList '-I', "$base\oktamock\okta_mock.py"
+# CloudWorks SCIM 2.0 service provider (port 8098) used by the "CloudWorks (SCIM 2.0)" application
+Start-Process python -ArgumentList '-I', "$base\scimmock\scim_server.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}
