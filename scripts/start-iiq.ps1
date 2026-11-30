@@ -15,6 +15,8 @@ Start-Process python -ArgumentList '-I', "$base\helptrack\helptrack_api.py"
 Start-Process python -ArgumentList '-I', "$base\oktamock\okta_mock.py"
 # CloudWorks SCIM 2.0 service provider (port 8098) used by the "CloudWorks (SCIM 2.0)" application
 Start-Process python -ArgumentList '-I', "$base\scimmock\scim_server.py"
+# VaultLab PAM vault (SCIM 2.0 + PAM extension, port 8099) used by the "VaultLab PAM" application
+Start-Process python -ArgumentList '-I', "$base\pamvault\pam_vault.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}

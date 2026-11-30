@@ -1,0 +1,528 @@
+{
+  "users": [
+    {
+      "id": "c5e88ccd-ce19-55aa-a72b-8b4c00fe58ea",
+      "userName": "gitegbe",
+      "name": {
+        "formatted": "Gabe Itegbe",
+        "givenName": "Gabe",
+        "familyName": "Itegbe"
+      },
+      "displayName": "Gabe Itegbe",
+      "title": "Senior Director Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "gabe.itegbe@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1000",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "93ab06d6-4434-57c5-b170-7421a8c4494f",
+      "userName": "bchen",
+      "name": {
+        "formatted": "Brian Chen",
+        "givenName": "Brian",
+        "familyName": "Chen"
+      },
+      "displayName": "Brian Chen",
+      "title": "IT Director",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "brian.chen@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1002",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "5f0eabcf-10c0-5452-945c-41dd198bc2c8",
+      "userName": "enovak",
+      "name": {
+        "formatted": "Emma Novak",
+        "givenName": "Emma",
+        "familyName": "Novak"
+      },
+      "displayName": "Emma Novak",
+      "title": "Security Analyst",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "emma.novak@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1005",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "312aafa3-c9af-57ee-9619-72b3906dc6f1",
+      "userName": "swright",
+      "name": {
+        "formatted": "Samuel Wright",
+        "givenName": "Samuel",
+        "familyName": "Wright"
+      },
+      "displayName": "Samuel Wright",
+      "title": "Database Administrator",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "samuel.wright@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1019",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "0b9b235e-6875-5d7f-8f44-f6da0a8b8066",
+      "userName": "uhaddad",
+      "name": {
+        "formatted": "Umar Haddad",
+        "givenName": "Umar",
+        "familyName": "Haddad"
+      },
+      "displayName": "Umar Haddad",
+      "title": "Cloud Engineer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "umar.haddad@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1021",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "914215d1-b3a8-59a8-ab65-399d9b96c425",
+      "userName": "bedwards",
+      "name": {
+        "formatted": "Brandi Edwards",
+        "givenName": "Brandi",
+        "familyName": "Edwards"
+      },
+      "displayName": "Brandi Edwards",
+      "title": "Manager Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "brandi.edwards@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1031",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "047a2c2f-2a89-5d53-bae4-98fb66fc9d8d",
+      "userName": "twhitaker",
+      "name": {
+        "formatted": "Thomas Whitaker",
+        "givenName": "Thomas",
+        "familyName": "Whitaker"
+      },
+      "displayName": "Thomas Whitaker",
+      "title": "Lead Engineer Cybersecurity",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "thomas.whitaker@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1032",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "b3d93070-0217-5475-9f5d-ce52fc50c7da",
+      "userName": "pnelson",
+      "name": {
+        "formatted": "Paul Nelson",
+        "givenName": "Paul",
+        "familyName": "Nelson"
+      },
+      "displayName": "Paul Nelson",
+      "title": "Senior System Engineer",
+      "userType": "Employee",
+      "active": true,
+      "emails": [
+        {
+          "value": "paul.nelson@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "HR Employees",
+      "nativeIdentifier": "1033",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "2f5c7e01-26f4-51b4-8f93-79657a1f83cf",
+      "userName": "jlee-ext",
+      "name": {
+        "formatted": "Jordan Lee",
+        "givenName": "Jordan",
+        "familyName": "Lee"
+      },
+      "displayName": "Jordan Lee",
+      "title": "Contract Pen Tester",
+      "userType": "Contractor",
+      "active": true,
+      "emails": [
+        {
+          "value": "jordan.lee@partner.example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "source": "",
+      "nativeIdentifier": "",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "84514c0b-ed96-5a7d-8bae-0d23601d48b6",
+      "userName": "svc-backup-agent",
+      "name": {
+        "formatted": "Backup Agent",
+        "givenName": "Backup",
+        "familyName": "Agent"
+      },
+      "displayName": "Backup Agent",
+      "title": "Service account",
+      "userType": "Service",
+      "active": true,
+      "emails": [],
+      "source": "",
+      "nativeIdentifier": "",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "8d6f660c-9676-5d88-86d9-6afa3b66224e",
+      "displayName": "Vault Admins",
+      "members": [
+        "c5e88ccd-ce19-55aa-a72b-8b4c00fe58ea",
+        "93ab06d6-4434-57c5-b170-7421a8c4494f"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "b2a4d012-a03b-5ce9-bfa3-383a8c9cfe4c",
+      "displayName": "Security Operations",
+      "members": [
+        "5f0eabcf-10c0-5452-945c-41dd198bc2c8",
+        "914215d1-b3a8-59a8-ab65-399d9b96c425",
+        "047a2c2f-2a89-5d53-bae4-98fb66fc9d8d",
+        "b3d93070-0217-5475-9f5d-ce52fc50c7da"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "1e2825f8-868d-566f-a411-bece9b873440",
+      "displayName": "DBA Team",
+      "members": [
+        "312aafa3-c9af-57ee-9619-72b3906dc6f1"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "d589344c-1e5a-5a7e-a85d-adcdcbf5130f",
+      "displayName": "Cloud Ops",
+      "members": [
+        "0b9b235e-6875-5d7f-8f44-f6da0a8b8066"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "containers": [
+    {
+      "id": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "name": "Domain-Admins-Safe",
+      "displayName": "Domain Admins Safe",
+      "description": "Domain administrator and directory service accounts",
+      "type": "Safe",
+      "owner": "c5e88ccd-ce19-55aa-a72b-8b4c00fe58ea",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "dab4390f-7d8a-5193-9988-d4aa9021f599",
+      "name": "Database-Prod-Safe",
+      "displayName": "Database Prod Safe",
+      "description": "Production database administrator accounts",
+      "type": "Safe",
+      "owner": "93ab06d6-4434-57c5-b170-7421a8c4494f",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "ca766d07-8713-5f0d-9d77-69105af4f5ed",
+      "name": "Network-Devices-Safe",
+      "displayName": "Network Devices Safe",
+      "description": "Firewall and core switch administrator accounts",
+      "type": "Safe",
+      "owner": "b3d93070-0217-5475-9f5d-ce52fc50c7da",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "name": "Cloud-Root-Safe",
+      "displayName": "Cloud Root Safe",
+      "description": "Cloud provider root and global admin accounts",
+      "type": "Safe",
+      "owner": "c5e88ccd-ce19-55aa-a72b-8b4c00fe58ea",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "privilegedData": [
+    {
+      "id": "fcd27d38-7689-5018-b75f-958bd5d5f046",
+      "name": "LAB\\administrator",
+      "description": "Built-in domain administrator",
+      "type": "password",
+      "container": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "64b416de-d47d-570b-8607-968f4a4bbc4a",
+      "name": "LAB\\svc-ad-sync",
+      "description": "Directory sync service account",
+      "type": "password",
+      "container": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "8595d332-19d2-514f-8efb-c212a1aa2840",
+      "name": "sa@prod-sql01",
+      "description": "SQL Server system administrator",
+      "type": "password",
+      "container": "dab4390f-7d8a-5193-9988-d4aa9021f599",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "86534e4c-62cf-5a77-ad59-efe9eb8c9929",
+      "name": "oracle@prod-ora01",
+      "description": "Oracle database owner",
+      "type": "password",
+      "container": "dab4390f-7d8a-5193-9988-d4aa9021f599",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "fd319ad5-49ff-587f-8962-01380de6d3f8",
+      "name": "root@fw01",
+      "description": "Perimeter firewall root",
+      "type": "sshKey",
+      "container": "ca766d07-8713-5f0d-9d77-69105af4f5ed",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "f1d9ee22-e24e-5f77-9d98-7a8c0ce2fc0b",
+      "name": "admin@core-sw01",
+      "description": "Core switch administrator",
+      "type": "password",
+      "container": "ca766d07-8713-5f0d-9d77-69105af4f5ed",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "77159ccf-5873-5aa3-8287-2a8a5c416a37",
+      "name": "cloud-root-account",
+      "description": "Cloud provider root account",
+      "type": "password",
+      "container": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "5c985a8b-bbc7-5c84-a3e1-a562acda11a9",
+      "name": "cloud-global-admin",
+      "description": "Cloud tenant global administrator",
+      "type": "password",
+      "container": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "containerPermissions": [
+    {
+      "id": "3c61a636-36b8-42a5-890a-079fe6d51a10",
+      "container": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "user": null,
+      "group": "8d6f660c-9676-5d88-86d9-6afa3b66224e",
+      "rights": [
+        "ManageSafe",
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "88cb7869-3ed1-41ba-8d85-f759b8ae5686",
+      "container": "dab4390f-7d8a-5193-9988-d4aa9021f599",
+      "user": null,
+      "group": "8d6f660c-9676-5d88-86d9-6afa3b66224e",
+      "rights": [
+        "ManageSafe",
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "efbabb27-a746-45c4-ab86-57114c6759ad",
+      "container": "ca766d07-8713-5f0d-9d77-69105af4f5ed",
+      "user": null,
+      "group": "8d6f660c-9676-5d88-86d9-6afa3b66224e",
+      "rights": [
+        "ManageSafe",
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "b632cd3d-c3f4-4421-8eda-ab3b97f5fef3",
+      "container": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "user": null,
+      "group": "8d6f660c-9676-5d88-86d9-6afa3b66224e",
+      "rights": [
+        "ManageSafe",
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "52b667eb-4d04-49d8-8288-c9b2d92ee583",
+      "container": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "user": null,
+      "group": "b2a4d012-a03b-5ce9-bfa3-383a8c9cfe4c",
+      "rights": [
+        "UseAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "1f528b34-d8c3-4bdc-b663-dadcdd436117",
+      "container": "dab4390f-7d8a-5193-9988-d4aa9021f599",
+      "user": null,
+      "group": "1e2825f8-868d-566f-a411-bece9b873440",
+      "rights": [
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "72184859-c63f-4524-a2c9-5b2d7ea36c51",
+      "container": "ca766d07-8713-5f0d-9d77-69105af4f5ed",
+      "user": "b3d93070-0217-5475-9f5d-ce52fc50c7da",
+      "group": null,
+      "rights": [
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "5592d809-f639-45bf-a4a7-e93f95d21d67",
+      "container": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "user": null,
+      "group": "d589344c-1e5a-5a7e-a85d-adcdcbf5130f",
+      "rights": [
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "0fe08a3e-bd04-4ca8-89f8-8b3e26193793",
+      "container": "95673eb2-7bb4-5e41-b00c-2f2812d06061",
+      "user": "2f5c7e01-26f4-51b4-8f93-79657a1f83cf",
+      "group": null,
+      "rights": [
+        "UseAccounts",
+        "RetrieveAccounts",
+        "ListAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "59139889-6ae4-4248-b46d-e149e46a7940",
+      "container": "f1bff235-e9c2-5369-aa6d-969724e8eba0",
+      "user": "84514c0b-ed96-5a7d-8bae-0d23601d48b6",
+      "group": null,
+      "rights": [
+        "RetrieveAccounts"
+      ],
+      "created": "2026-11-29T00:00:00Z",
+      "lastModified": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "privilegedDataPermissions": []
+}

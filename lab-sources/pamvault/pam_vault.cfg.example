@@ -1,0 +1,3 @@
+# Copy to pam_vault.cfg and set your own lab bearer token (any random string).
+[auth]
+bearerToken = CHANGE_ME

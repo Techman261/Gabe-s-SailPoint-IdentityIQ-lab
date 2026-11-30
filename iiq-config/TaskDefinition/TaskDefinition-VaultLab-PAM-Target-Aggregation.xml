@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE TaskDefinition PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<TaskDefinition formPath="/monitor/tasks/targetAggregationTask.xhtml" name="VaultLab PAM Target Aggregation" resultAction="Delete" subType="task_item_type_target_aggregation" type="TargetAggregation">
+  <Attributes>
+    <Map>
+      <entry key="TaskDefinition.runLengthAverage" value="5"/>
+      <entry key="TaskDefinition.runLengthTotal" value="5"/>
+      <entry key="TaskDefinition.runs" value="1"/>
+      <entry key="TaskSchedule.host"/>
+      <entry key="disableEmptyTargetFilter" value="false"/>
+      <entry key="promoteInherited" value="false"/>
+      <entry key="targetSource" value="VaultLab Safe Permissions"/>
+      <entry key="taskCompletionEmailNotify" value="Disabled"/>
+      <entry key="taskCompletionEmailRecipients"/>
+      <entry key="taskCompletionEmailTemplate"/>
+    </Map>
+  </Attributes>
+  <Description>Template Task for running target aggregations.</Description>
+  <Owner>
+    <Reference class="sailpoint.object.Identity" name="spadmin"/>
+  </Owner>
+  <Parent>
+    <Reference class="sailpoint.object.TaskDefinition" name="Target Aggregation"/>
+  </Parent>
+</TaskDefinition>

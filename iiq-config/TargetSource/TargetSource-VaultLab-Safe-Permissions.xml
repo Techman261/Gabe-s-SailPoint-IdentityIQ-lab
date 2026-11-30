@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE TargetSource PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<TargetSource collector="sailpoint.unstructured.PAMCollector" name="VaultLab Safe Permissions">
+  <Attributes>
+    <Map>
+      <entry key="ServerTimeZone"/>
+      <entry key="accept"/>
+      <entry key="appType" value="Privileged Account Management"/>
+      <entry key="aud"/>
+      <entry key="authType" value="oauthBearer"/>
+      <entry key="client_id"/>
+      <entry key="client_secret"/>
+      <entry key="contentType"/>
+      <entry key="customTimeout"/>
+      <entry key="entitlementFilter"/>
+      <entry key="explicitAttributesRequest">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="grant_type" value="REFRESH_TOKEN"/>
+      <entry key="groupFilter"/>
+      <entry key="host" value="http://127.0.0.1:8099/scim/v2"/>
+      <entry key="isAgainstCIB">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="iss"/>
+      <entry key="oAuthJwtHeader"/>
+      <entry key="oauth2password"/>
+      <entry key="oauth2username"/>
+      <entry key="oauthBearerToken" value="CHANGE_ME"/>
+      <entry key="pageSize" value="5000"/>
+      <entry key="password"/>
+      <entry key="private_key_password"/>
+      <entry key="provisioningOverridden">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="refresh_token"/>
+      <entry key="relaxConfiguration">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="roleFilter"/>
+      <entry key="sub"/>
+      <entry key="token_url"/>
+      <entry key="type" value="Privileged Account Management Collector"/>
+      <entry key="user"/>
+      <entry key="userFilter"/>
+    </Map>
+  </Attributes>
+  <CorrelationRule>
+    <Reference class="sailpoint.object.Rule" name="PAM Access Mapping Correlation Rule"/>
+  </CorrelationRule>
+  <Description>Reads VaultLab safe (container) permissions: which users and groups can use, retrieve, list or manage privileged accounts.</Description>
+</TargetSource>
