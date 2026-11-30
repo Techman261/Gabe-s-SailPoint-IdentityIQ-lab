@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Workflow name="Learning L08 - Department Check">
+  <Description>Lesson 8: a small workflow. Looks up an identity, branches on whether it was found, and returns a sentence.</Description>
+  <Variable input="true" name="identityName">
+    <Description>Name of the identity to look up (input).</Description>
+  </Variable>
+  <Variable name="department"/>
+  <Variable name="accountCount"/>
+  <Variable name="result" output="true"/>
+  <Step icon="Start" name="Start">
+    <Transition to="Look Up Identity"/>
+  </Step>
+  <Step name="Look Up Identity" resultVariable="department">
+    <Script>
+      <Source><![CDATA[
+import sailpoint.object.Identity;
+Identity id = context.getObjectByName(Identity.class, identityName);
+if (id == null) return null;
+workflow.put("accountCount", id.getLinks() == null ? 0 : id.getLinks().size());
+return id.getAttribute("department");
+]]></Source>
+    </Script>
+    <Transition to="Not Found" when="script:(department == null)"/>
+    <Transition to="Report"/>
+  </Step>
+  <Step name="Report" resultVariable="result">
+    <Script>
+      <Source><![CDATA[
+log.warn("L08: reporting on " + identityName);
+return identityName + " works in " + department + " and has " + accountCount + " accounts.";
+]]></Source>
+    </Script>
+    <Transition to="End"/>
+  </Step>
+  <Step name="Not Found" resultVariable="result">
+    <Script>
+      <Source>return "No identity named " + identityName;</Source>
+    </Script>
+    <Transition to="End"/>
+  </Step>
+  <Step icon="Stop" name="End"/>
+</Workflow>
+<Rule language="beanshell" name="Learning L08 - Launch Workflow">
+  <Description>Lesson 8: launches the workflow twice (found and not found) with Workflower and prints the output variable.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.Workflower;
+
+String launch(String who) {
+    Workflow wf = context.getObjectByName(Workflow.class, "Learning L08 - Department Check");
+    Map vars = new HashMap();
+    vars.put("identityName", who);
+    WorkflowLaunch wl = new Workflower(context).launch(wf, "L08 check " + who, vars);
+    WorkflowCase wfc = wl.getWorkflowCase();
+    Object result = (wfc == null) ? null : wfc.get("result");
+    return wl.getStatus() + ": " + result;
+}
+return launch("Henry Walsh") + "\n" + launch("Nobody Here");
+]]></Source>
+</Rule>
+</sailpoint>

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Learning L05 - Provisioning Plan">
+  <Description>Lesson 5: change access the supported way - build a ProvisioningPlan and hand it to the Provisioner. Adds then removes DevTrack grp-viewers for Henry Walsh.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.api.Provisioner;
+
+String groupsOf(String nativeId) {
+    context.decache();   // drop cached objects so we read the fresh Link
+    Link l = context.getUniqueObject(Link.class, Filter.and(
+        Filter.eq("application.name", "DevTrack"), Filter.eq("nativeIdentity", nativeId)));
+    return l == null ? "no account" : String.valueOf(l.getAttribute("groups"));
+}
+
+String run(ProvisioningPlan.Operation op) {
+    Identity henry = context.getObjectByName(Identity.class, "Henry Walsh");
+    ProvisioningPlan plan = new ProvisioningPlan();
+    plan.setIdentity(henry);
+    AccountRequest ar = new AccountRequest(AccountRequest.Operation.Modify, "DevTrack", null, "u1008");
+    ar.add(new AttributeRequest("groups", op, "grp-viewers"));
+    plan.add(ar);
+
+    Provisioner p = new Provisioner(context);
+    ProvisioningProject project = p.compile(plan);   // compile: expand roles, check policies, split per app
+    p.execute(project);                              // execute: call the connector, update the Link
+    return op + " grp-viewers -> groups now " + groupsOf("u1008");
+}
+
+StringBuilder out = new StringBuilder("Before: " + groupsOf("u1008") + "\n");
+out.append(run(ProvisioningPlan.Operation.Add)).append("\n");
+out.append(run(ProvisioningPlan.Operation.Remove));
+return out.toString();
+]]></Source>
+</Rule>

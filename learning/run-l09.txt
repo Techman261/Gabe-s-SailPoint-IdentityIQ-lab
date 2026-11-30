@@ -1,0 +1,4 @@
+
+import C:\Users\Techg\SailPoint\learning\L09-ApprovalWorkflow.xml
+rule "Learning L09 - Run Approval"
+exit

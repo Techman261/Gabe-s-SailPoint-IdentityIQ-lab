@@ -1,0 +1,14 @@
+
+import C:\Users\Techg\SailPoint\learning\L01-HelloRule.xml
+import C:\Users\Techg\SailPoint\learning\L03-QueryData.xml
+import C:\Users\Techg\SailPoint\learning\L04-CorrelationRule.xml
+import C:\Users\Techg\SailPoint\learning\L05-ProvisioningPlan.xml
+import C:\Users\Techg\SailPoint\learning\L06-RuleLibrary.xml
+import C:\Users\Techg\SailPoint\learning\L08-Workflow.xml
+rule "Learning L01 - Hello Rule"
+rule "Learning L03 - Query Data"
+rule "Learning L04 - Test Harness"
+rule "Learning L05 - Provisioning Plan"
+rule "Learning L06 - Use Library"
+rule "Learning L08 - Launch Workflow"
+exit

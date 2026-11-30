@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Learning L04 - Correlate By Email" type="Correlation">
+  <Description>Lesson 4: a Correlation rule. Matches an account to an identity by email, ignoring case and spaces.</Description>
+  <Signature returnType="Map">
+    <Inputs>
+      <Argument name="log" type="org.apache.commons.logging.Log"/>
+      <Argument name="context" type="sailpoint.api.SailPointContext"/>
+      <Argument name="environment" type="Map"/>
+      <Argument name="application" type="sailpoint.object.Application"/>
+      <Argument name="account" type="sailpoint.object.ResourceObject"/>
+      <Argument name="link" type="sailpoint.object.Link"/>
+    </Inputs>
+    <Returns>
+      <Argument name="identityAttributeName"/>
+      <Argument name="identityAttributeValue"/>
+      <Argument name="identityName"/>
+      <Argument name="identity"/>
+    </Returns>
+  </Signature>
+  <Source><![CDATA[
+import java.util.*;
+Map result = new HashMap();
+String email = account.getStringAttribute("email");
+if (email != null && email.trim().length() > 0) {
+    result.put("identityAttributeName", "email");
+    result.put("identityAttributeValue", email.trim().toLowerCase());
+}
+return result;   // empty map = no match, the account becomes an orphan
+]]></Source>
+</Rule>
+<Rule language="beanshell" name="Learning L04 - Test Harness">
+  <Description>Lesson 4: runs the correlation rule with a fake account, the way aggregation would, and shows who it matches.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+
+ResourceObject acct = new ResourceObject();
+acct.setIdentity("hwalsh-test");
+acct.setAttribute("email", "  Henry.Walsh@EXAMPLE.com ");
+
+Map args = new HashMap();
+args.put("application", context.getObjectByName(Application.class, "DevTrack"));
+args.put("account", acct);
+args.put("environment", new HashMap());
+
+Rule r = context.getObjectByName(Rule.class, "Learning L04 - Correlate By Email");
+Map res = (Map) context.runRule(r, args);
+
+String who = "no match";
+if (res != null && res.get("identityAttributeName") != null) {
+    Identity id = context.getUniqueObject(Identity.class,
+        Filter.eq((String) res.get("identityAttributeName"), res.get("identityAttributeValue")));
+    if (id != null) who = id.getName();
+}
+return "Rule returned " + res + " -> correlates to: " + who;
+]]></Source>
+</Rule>
+</sailpoint>

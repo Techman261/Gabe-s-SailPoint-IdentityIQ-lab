@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Learning L01 - Hello Rule">
+  <Description>Lesson 1: the smallest useful rule. Uses the two objects every rule gets: context and log.</Description>
+  <Source><![CDATA[
+import sailpoint.object.Identity;
+
+log.warn("L01: hello from BeanShell");                  // goes to the IdentityIQ log
+int total = context.countObjects(Identity.class, null);  // null QueryOptions = count everything
+Identity admin = context.getObjectByName(Identity.class, "spadmin");
+
+return "Hello " + admin.getDisplayName() + ". This IdentityIQ holds " + total + " identities.";
+]]></Source>
+</Rule>

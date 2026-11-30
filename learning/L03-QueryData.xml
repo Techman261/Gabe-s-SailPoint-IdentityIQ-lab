@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Learning L03 - Query Data">
+  <Description>Lesson 3: read data five ways - by name, with a filter, with a projection search, through entitlements, and in a decached loop.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.tools.Util;
+
+StringBuilder out = new StringBuilder();
+
+// 1. One object by name
+Identity henry = context.getObjectByName(Identity.class, "Henry Walsh");
+out.append("1. Henry Walsh: dept=" + henry.getAttribute("department")
+         + ", manager=" + (henry.getManager() == null ? "none" : henry.getManager().getDisplayName())
+         + ", accounts=" + henry.getLinks().size() + "\n");
+
+// 2. Filtered list: active people in IT
+QueryOptions qo = new QueryOptions();
+qo.addFilter(Filter.eq("department", "IT"));
+qo.addFilter(Filter.eq("inactive", false));
+qo.setOrderBy("name");
+List it = context.getObjects(Identity.class, qo);
+out.append("2. Active IT staff (" + it.size() + "):");
+for (Identity i : it) out.append(" " + i.getName() + ";");
+out.append("\n");
+
+// 3. Projection search: only the columns you need, no full objects loaded (fast, low memory)
+QueryOptions q3 = new QueryOptions();
+q3.addFilter(Filter.eq("application.name", "DevTrack"));
+Iterator rows = context.search(Link.class, q3, "identity.name,nativeIdentity");
+int n = 0;
+StringBuilder accts = new StringBuilder();
+while (rows.hasNext()) {
+    Object[] r = (Object[]) rows.next();
+    if (n++ < 5) accts.append(" " + r[0] + "=" + r[1] + ";");
+}
+Util.flushIterator(rows);
+out.append("3. DevTrack accounts: " + n + " (first 5:" + accts + ")\n");
+
+// 4. Who holds an entitlement (IdentityEntitlement table)
+QueryOptions q4 = new QueryOptions();
+q4.addFilter(Filter.eq("application.name", "DevTrack"));
+q4.addFilter(Filter.eq("value", "grp-admins"));
+Iterator e = context.search(IdentityEntitlement.class, q4, "identity.name");
+out.append("4. DevTrack grp-admins holders:");
+while (e.hasNext()) out.append(" " + ((Object[]) e.next())[0] + ";");
+Util.flushIterator(e);
+
+// 5. Count per department, loading objects in a loop - decache so memory stays flat
+Map counts = new TreeMap();
+Iterator ids = context.search(Identity.class, new QueryOptions(), "id");
+int seen = 0;
+while (ids.hasNext()) {
+    Identity i = context.getObjectById(Identity.class, (String) ((Object[]) ids.next())[0]);
+    String d = (String) i.getAttribute("department");
+    if (d != null) counts.put(d, counts.containsKey(d) ? ((Integer) counts.get(d)) + 1 : 1);
+    if (++seen % 20 == 0) context.decache();
+}
+Util.flushIterator(ids);
+out.append("\n5. People per department: " + counts);
+return out.toString();
+]]></Source>
+</Rule>

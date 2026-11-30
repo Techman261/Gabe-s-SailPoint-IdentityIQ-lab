@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Learning L06 - Utility Library">
+  <Description>Lesson 6: a rule library. Holds functions only; other rules pull it in with ReferencedRules.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+
+/** Returns "Name (Department, Job Title)" or null when the identity does not exist. */
+String describeIdentity(String name) {
+    Identity id = context.getObjectByName(Identity.class, name);
+    if (id == null) return null;
+    return id.getDisplayName() + " (" + id.getAttribute("department") + ", " + id.getAttribute("jobTitle") + ")";
+}
+
+/** Lists the application names an identity has accounts on. */
+List appsFor(String name) {
+    List apps = new ArrayList();
+    Identity id = context.getObjectByName(Identity.class, name);
+    if (id != null && id.getLinks() != null)
+        for (Link l : id.getLinks()) apps.add(l.getApplicationName());
+    return apps;
+}
+]]></Source>
+</Rule>
+<Rule language="beanshell" name="Learning L06 - Use Library">
+  <Description>Lesson 6: calls functions defined in the Utility Library.</Description>
+  <ReferencedRules>
+    <Reference class="sailpoint.object.Rule" name="Learning L06 - Utility Library"/>
+  </ReferencedRules>
+  <Source><![CDATA[
+return describeIdentity("Tara Nguyen") + " has accounts on " + appsFor("Tara Nguyen");
+]]></Source>
+</Rule>
+</sailpoint>

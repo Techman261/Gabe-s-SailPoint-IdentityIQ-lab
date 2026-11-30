@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Workflow name="Learning L09 - Approval Demo">
+  <Description>Lesson 9: an approval step with a form. Creates a work item for the approver, waits, then branches on the decision.</Description>
+  <Variable input="true" name="identityName"/>
+  <Variable initializer="spadmin" input="true" name="approver"/>
+  <Variable name="approved"/>
+  <Variable name="approvalComment"/>
+  <Variable name="result" output="true"/>
+  <Step icon="Start" name="Start">
+    <Transition to="Approve"/>
+  </Step>
+  <Step icon="Approval" name="Approve">
+    <Approval name="Approve access review for $(identityName)" owner="ref:approver" return="approvalComment" send="identityName">
+      <AfterScript>
+        <Source><![CDATA[
+import sailpoint.object.WorkItem;
+// item = the finished work item. Finished = approved, Rejected = rejected.
+workflow.put("approved", WorkItem.State.Finished.equals(item.getState()));
+]]></Source>
+      </AfterScript>
+      <Arg name="workItemDescription" value="Approve access review for $(identityName)"/>
+      <Form name="L09 Approval Form">
+        <Attributes>
+          <Map>
+            <entry key="pageTitle" value="Access review approval"/>
+          </Map>
+        </Attributes>
+        <Section>
+          <Field displayName="Identity" name="identityName" readOnly="true" type="string"/>
+          <Field displayName="Comment" name="approvalComment" type="string"/>
+        </Section>
+        <Button action="next" label="Approve"/>
+        <Button action="back" label="Reject"/>
+      </Form>
+    </Approval>
+    <Transition to="Approved" when="script:(approved != null &amp;&amp; approved)"/>
+    <Transition to="Rejected"/>
+  </Step>
+  <Step name="Approved" resultVariable="result">
+    <Script><Source>return "Approved by " + approver + ": " + approvalComment;</Source></Script>
+    <Transition to="End"/>
+  </Step>
+  <Step name="Rejected" resultVariable="result">
+    <Script><Source>return "Rejected by " + approver;</Source></Script>
+    <Transition to="End"/>
+  </Step>
+  <Step icon="Stop" name="End"/>
+</Workflow>
+<Rule language="beanshell" name="Learning L09 - Run Approval">
+  <Description>Lesson 9: launches the approval workflow, shows the waiting work item, approves it in code (as the approver clicking Approve would), and prints the result.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.Workflower;
+
+StringBuilder out = new StringBuilder();
+Workflow wf = context.getObjectByName(Workflow.class, "Learning L09 - Approval Demo");
+Map vars = new HashMap();
+vars.put("identityName", "Henry Walsh");
+WorkflowLaunch wl = new Workflower(context).launch(wf, "L09 approval Henry Walsh", vars);
+out.append("1. Launch status: " + wl.getStatus() + "\n");
+
+String caseId = wl.getWorkflowCase().getId();
+WorkItem item = context.getUniqueObject(WorkItem.class, Filter.eq("workflowCase.id", caseId));
+out.append("2. Work item " + item.getName() + " for " + item.getOwner().getName() + ": " + item.getDescription() + "\n");
+
+// What the approver does in the UI: fill the form, click Approve.
+item.setAttribute("approvalComment", "Looks right");
+item.setState(WorkItem.State.Finished);
+new Workflower(context).process(item, true);
+
+context.decache();
+TaskResult tr = context.getObjectByName(TaskResult.class, "L09 approval Henry Walsh");
+out.append("3. Workflow finished, result: " + (tr == null ? "(no task result)" : tr.getAttribute("result")));
+return out.toString();
+]]></Source>
+</Rule>
+</sailpoint>

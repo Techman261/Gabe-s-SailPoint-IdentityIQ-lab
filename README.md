@@ -1,6 +1,6 @@
 # Gabe's SailPoint IdentityIQ Lab
 
-Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with seven connected applications (including SCIM 2.0, a ticketing integration, an Okta connector and a PAM vault), Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-11-29.
+Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with seven connected applications (including SCIM 2.0, a ticketing integration, an Okta connector and a PAM vault), Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-11-30.
 
 > **No secrets and no SailPoint product files are in this repo.** Passwords are replaced with `CHANGE_ME`. The IdentityIQ WAR/JARs, the database dump and course material are not included: SailPoint software is licensed, and a database dump holds credentials that can be recovered.
 
@@ -25,6 +25,7 @@ Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (To
 | `lab-sources/scimmock` | CloudWorks SCIM 2.0 service provider (Python, port 8098, RFC 7643/7644, bearer token) and its data |
 | `lab-sources/pamvault` | VaultLab lab PAM vault (Python, port 8099, SCIM 2.0 + PAM extension, bearer token): 4 safes, 8 privileged accounts, 10 users, 4 groups, 10 safe permissions |
 | `lab-sources/ldap` | Lab directory LDIF (17 users, 5 groups) for the UnboundID in-memory LDAP server (port 1389) |
+| `learning` | BeanShell, rules and workflows course exercises (L01-L09): query, correlation, provisioning plan, rule library, workflow and approval workflow, each tested in the lab; `run-*.txt` are the `iiq console` command files that import and run them |
 | `plugins/LabImpersonation` | Source of the lab Impersonation plugin (REST resource, page, banner snippet) |
 | `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack, HelpTrack, Okta-mock, CloudWorks SCIM and VaultLab PAM APIs, Lab LDAP), MySQL `my.ini`, provisioning-ops XML builder |
 
