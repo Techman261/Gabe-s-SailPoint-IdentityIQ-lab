@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Application PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Application connector="sailpoint.connector.webservices.WebServicesConnector" featuresString="PROVISIONING, ENABLE" icon="enterpriseIcon" name="Lab SolarWinds Service Desk" profileClass="" type="Web Services">
+  <AccountCorrelationConfig>
+    <Reference class="sailpoint.object.CorrelationConfig" name="Lab SolarWinds Service Desk Correlation"/>
+  </AccountCorrelationConfig>
+  <Attributes>
+    <Map>
+      <entry key="accesstoken" value="CHANGE_ME"/>
+      <entry key="acctAggregationEnd">
+        <value>
+          <Date>1796245006742</Date>
+        </value>
+      </entry>
+      <entry key="acctAggregationStart">
+        <value>
+          <Date>1796245004576</Date>
+        </value>
+      </entry>
+      <entry key="aggregationPartitioned">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="aggregationType" value="account"/>
+      <entry key="authenticationMethod" value="API Token"/>
+      <entry key="connectionParameters">
+        <value>
+          <List>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/groups.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="GET"/>
+              <entry key="operationType" value="Test Connection"/>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="sequenceNumberForEndpoint" value="1"/>
+              <entry key="uniqueNameForEndPoint" value="Test Connection"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="GET"/>
+              <entry key="operationType" value="Account Aggregation"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="2"/>
+              <entry key="uniqueNameForEndPoint" value="Account Aggregation"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/groups.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="GET"/>
+              <entry key="operationType" value="Group Aggregation"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="description" value="description"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="3"/>
+              <entry key="uniqueNameForEndPoint" value="Group Aggregation"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users/$getobject.nativeIdentity$.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="GET"/>
+              <entry key="operationType" value="Get Object"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="4"/>
+              <entry key="uniqueNameForEndPoint" value="Get Object"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody" value="{&quot;user&quot;: {&quot;name&quot;: &quot;$plan.name$&quot;, &quot;email&quot;: &quot;$plan.email$&quot;, &quot;title&quot;: &quot;$plan.title$&quot;, &quot;department&quot;: &quot;$plan.department$&quot;}}"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="POST"/>
+              <entry key="operationType" value="Create Account"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="5"/>
+              <entry key="uniqueNameForEndPoint" value="Create Account"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/memberships.json?group_id=$plan.groups$&amp;user_id=$plan.nativeIdentity$"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="POST"/>
+              <entry key="operationType" value="Add Entitlement"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="6"/>
+              <entry key="uniqueNameForEndPoint" value="Add Entitlement"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/memberships.json?group_id=$plan.groups$&amp;user_id=$plan.nativeIdentity$"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="DELETE"/>
+              <entry key="operationType" value="Remove Entitlement"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="7"/>
+              <entry key="uniqueNameForEndPoint" value="Remove Entitlement"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody" value="{&quot;user&quot;: {&quot;disabled&quot;: true}}"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users/$plan.nativeIdentity$.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="PUT"/>
+              <entry key="operationType" value="Disable Account"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="8"/>
+              <entry key="uniqueNameForEndPoint" value="Disable Account"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody" value="{&quot;user&quot;: {&quot;disabled&quot;: false}}"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users/$plan.nativeIdentity$.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="PUT"/>
+              <entry key="operationType" value="Enable Account"/>
+              <entry key="resMappingObj">
+                <value>
+                  <Map>
+                    <entry key="department" value="department"/>
+                    <entry key="disabled" value="disabled"/>
+                    <entry key="email" value="email"/>
+                    <entry key="groups" value="group_ids"/>
+                    <entry key="id" value="id"/>
+                    <entry key="name" value="name"/>
+                    <entry key="role" value="role"/>
+                    <entry key="title" value="title"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="rootPath" value="$"/>
+              <entry key="sequenceNumberForEndpoint" value="9"/>
+              <entry key="uniqueNameForEndPoint" value="Enable Account"/>
+            </Map>
+            <Map>
+              <entry key="body">
+                <value>
+                  <Map>
+                    <entry key="bodyFormat" value="raw"/>
+                    <entry key="jsonBody"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="contextUrl" value="/users/$plan.nativeIdentity$.json"/>
+              <entry key="header">
+                <value>
+                  <Map>
+                    <entry key="Accept" value="application/json"/>
+                    <entry key="Content-Type" value="application/json"/>
+                    <entry key="X-Samanage-Authorization" value="Bearer $application.accesstoken$"/>
+                  </Map>
+                </value>
+              </entry>
+              <entry key="httpMethodType" value="DELETE"/>
+              <entry key="operationType" value="Delete Account"/>
+              <entry key="responseCode">
+                <value>
+                  <List>
+                    <String>2**</String>
+                  </List>
+                </value>
+              </entry>
+              <entry key="sequenceNumberForEndpoint" value="10"/>
+              <entry key="uniqueNameForEndPoint" value="Delete Account"/>
+            </Map>
+          </List>
+        </value>
+      </entry>
+      <entry key="enableHasMore">
+        <value>
+          <Boolean/>
+        </value>
+      </entry>
+      <entry key="enableStatus" value="disabled=false"/>
+      <entry key="encrypted" value="accesstoken,refresh_token,oauth_token_info,client_secret,private_key,private_key_password,clientCertificate,clientKeySpec,resourceOwnerPassword,custom_auth_token_info,password"/>
+      <entry key="fixedPlanMultivaluedAttribute" value="true"/>
+      <entry key="formPath" value="WebServicesAttributesForm.xhtml"/>
+      <entry key="genericWebServiceBaseUrl" value="http://127.0.0.1:8100"/>
+      <entry key="httpCookieSpecsStandard" value="true"/>
+      <entry key="lastAggregationDate_account" value="2026-12-02T20:56:46Z"/>
+      <entry key="lastAggregationDate_group" value="2026-12-02T20:56:43Z"/>
+      <entry key="sysDescriptions">
+        <value>
+          <Map>
+            <entry key="en_US" value="Practice copy of a SolarWinds Service Desk style API (localhost:8100). Not SolarWinds software."/>
+          </Map>
+        </value>
+      </entry>
+      <entry key="templateApplication" value="Web Services"/>
+      <entry key="timeoutInSeconds" value="60"/>
+      <entry key="version" value="v2"/>
+    </Map>
+  </Attributes>
+  <Owner>
+    <Reference class="sailpoint.object.Identity" name="spadmin"/>
+  </Owner>
+  <ProvisioningForms>
+    <Form name="Service Desk Create Account" objectType="account" type="Create">
+      <Section name="Section 1">
+        <Field displayName="Name" name="name" required="true" type="string">
+          <Script>
+            <Source>return identity.getDisplayName();</Source>
+          </Script>
+        </Field>
+        <Field displayName="Email" name="email" required="true" type="string">
+          <Script>
+            <Source>return identity.getEmail();</Source>
+          </Script>
+        </Field>
+        <Field displayName="Job Title" name="title" type="string">
+          <Script>
+            <Source>return identity.getAttribute("jobTitle");</Source>
+          </Script>
+        </Field>
+        <Field displayName="Department" name="department" type="string">
+          <Script>
+            <Source>return identity.getAttribute("department");</Source>
+          </Script>
+        </Field>
+      </Section>
+    </Form>
+  </ProvisioningForms>
+  <Schemas>
+    <Schema displayAttribute="name" groupAttribute="groups" identityAttribute="id" instanceAttribute="" nativeObjectType="user" objectType="account">
+      <AttributeDefinition name="id" type="string"/>
+      <AttributeDefinition name="name" type="string"/>
+      <AttributeDefinition name="email" type="string"/>
+      <AttributeDefinition name="title" type="string"/>
+      <AttributeDefinition name="department" type="string"/>
+      <AttributeDefinition name="role" type="string"/>
+      <AttributeDefinition name="disabled" type="string"/>
+      <AttributeDefinition entitlement="true" managed="true" multi="true" name="groups" schemaObjectType="group" type="string"/>
+    </Schema>
+    <Schema descriptionAttribute="description" displayAttribute="name" identityAttribute="id" instanceAttribute="" nativeObjectType="group" objectType="group">
+      <AttributeDefinition name="id" type="string"/>
+      <AttributeDefinition name="name" type="string"/>
+      <AttributeDefinition name="description" type="string"/>
+    </Schema>
+  </Schemas>
+  <ApplicationScorecard/>
+</Application>

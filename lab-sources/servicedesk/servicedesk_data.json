@@ -1,0 +1,229 @@
+{
+  "users": [
+    {
+      "id": "9001",
+      "name": "Brian Chen",
+      "email": "brian.chen@example.com",
+      "title": "IT Director",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501",
+        "502",
+        "503",
+        "504"
+      ]
+    },
+    {
+      "id": "9002",
+      "name": "David Okafor",
+      "email": "david.okafor@example.com",
+      "title": "Systems Engineer",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9003",
+      "name": "Emma Novak",
+      "email": "emma.novak@example.com",
+      "title": "Security Analyst",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501",
+        "503"
+      ]
+    },
+    {
+      "id": "9004",
+      "name": "Jack Turner",
+      "email": "jack.turner@example.com",
+      "title": "Help Desk Technician",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": true,
+      "group_ids": [
+        "501",
+        "502"
+      ]
+    },
+    {
+      "id": "9005",
+      "name": "Rachel Adams",
+      "email": "rachel.adams@example.com",
+      "title": "Network Engineer",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9006",
+      "name": "Samuel Wright",
+      "email": "samuel.wright@example.com",
+      "title": "Database Administrator",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9007",
+      "name": "Tara Nguyen",
+      "email": "tara.nguyen@example.com",
+      "title": "Software Developer",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501",
+        "502"
+      ]
+    },
+    {
+      "id": "9008",
+      "name": "Umar Haddad",
+      "email": "umar.haddad@example.com",
+      "title": "Cloud Engineer",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9009",
+      "name": "Benjamin Ford",
+      "email": "benjamin.ford@example.com",
+      "title": "Help Desk Technician",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9010",
+      "name": "Brandi Edwards",
+      "email": "brandi.edwards@example.com",
+      "title": "Manager Cybersecurity",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501",
+        "502"
+      ]
+    },
+    {
+      "id": "9011",
+      "name": "Thomas Whitaker",
+      "email": "thomas.whitaker@example.com",
+      "title": "Lead Engineer Cybersecurity",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9012",
+      "name": "Paul Nelson",
+      "email": "paul.nelson@example.com",
+      "title": "Senior System Engineer",
+      "department": "IT",
+      "role": "Service Agent User",
+      "disabled": false,
+      "group_ids": [
+        "501"
+      ]
+    },
+    {
+      "id": "9013",
+      "name": "Carla Ruiz",
+      "email": "carla.ruiz@example.com",
+      "title": "Finance Manager",
+      "department": "Finance",
+      "role": "Requester",
+      "disabled": false,
+      "group_ids": []
+    },
+    {
+      "id": "9014",
+      "name": "Frank Patel",
+      "email": "frank.patel@example.com",
+      "title": "Accountant",
+      "department": "Finance",
+      "role": "Requester",
+      "disabled": false,
+      "group_ids": []
+    },
+    {
+      "id": "9015",
+      "name": "Grace Kim",
+      "email": "grace.kim@example.com",
+      "title": "Payroll Specialist",
+      "department": "Finance",
+      "role": "Requester",
+      "disabled": false,
+      "group_ids": []
+    },
+    {
+      "id": "9016",
+      "name": "Henry Walsh",
+      "email": "henry.walsh@example.com",
+      "title": "HR Manager",
+      "department": "HR",
+      "role": "Requester",
+      "disabled": false,
+      "group_ids": []
+    },
+    {
+      "id": "9900",
+      "name": "Old Vendor Login",
+      "email": "vendor.support@partner.example.com",
+      "title": "Contractor",
+      "department": "",
+      "role": "Administrator",
+      "disabled": false,
+      "group_ids": [
+        "504"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "501",
+      "name": "IT Help Desk",
+      "description": "Answers IT tickets"
+    },
+    {
+      "id": "502",
+      "name": "Network Support",
+      "description": "Network incidents"
+    },
+    {
+      "id": "503",
+      "name": "Change Approvers",
+      "description": "Approves changes"
+    },
+    {
+      "id": "504",
+      "name": "Service Desk Admins",
+      "description": "Full control"
+    }
+  ]
+}

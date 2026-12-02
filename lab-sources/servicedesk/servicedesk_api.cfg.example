@@ -1,0 +1,3 @@
+# Copy to servicedesk_api.cfg and set your own lab token (any random string).
+[auth]
+apiToken = CHANGE_ME

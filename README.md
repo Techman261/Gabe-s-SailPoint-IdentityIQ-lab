@@ -1,6 +1,6 @@
 # Gabe's SailPoint IdentityIQ Lab
 
-Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with seven connected applications (including SCIM 2.0, a ticketing integration, an Okta connector and a PAM vault), Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-11-30.
+Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with eight connected applications (including SCIM 2.0, a ticketing integration, an Okta connector and a PAM vault), Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-12-02.
 
 > **No secrets and no SailPoint product files are in this repo.** Passwords are replaced with `CHANGE_ME`. The IdentityIQ WAR/JARs, the database dump and course material are not included: SailPoint software is licensed, and a database dump holds credentials that can be recovered.
 
@@ -13,21 +13,23 @@ Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (To
 | `iiq-config/Application` (cont.) | Lab Okta (SailPoint Okta connector) pointed at a local Okta-compatible mock; 18 users, 6 groups, 3 apps |
 | `iiq-config/Application` (cont.) | CloudWorks (SCIM 2.0 connector) against a standards-compliant lab SCIM 2.0 service; schema discovered from `/Schemas`, bearer-token auth, aggregation and provisioning |
 | `iiq-config/Application` (cont.) | VaultLab PAM (SailPoint Privileged Account Management connector, SCIM 2.0 + PAM schemas): safes, privileged accounts, vault users and groups |
+| `iiq-config/Application` (cont.) | Lab SolarWinds Service Desk (Web Services) against a practice API; not SolarWinds software and not affiliated with SolarWinds; 17 users, 4 groups |
 | `iiq-config/TargetSource` | VaultLab Safe Permissions: PAM collector that maps safe rights (Use/Retrieve/List accounts, Manage safe) to identities and vault groups |
 | `iiq-config/Rule` | `HR - Inactive From Status`, `DevTrack - Before Provisioning`, `DevTrack - After Provisioning`, plus three lab test rules |
 | `iiq-config/CorrelationConfig` | Account correlation by Employee ID for each application |
 | `iiq-config/ObjectConfig` | Identity mappings: names, email, Employee ID, department, location, job title, manager, inactive |
-| `iiq-config/TaskDefinition` | Aggregation tasks for all seven applications, plus the VaultLab PAM target (safe permission) aggregation |
+| `iiq-config/TaskDefinition` | Aggregation tasks for all eight applications, plus the VaultLab PAM target (safe permission) aggregation |
 | `lab-sources/hr` | `HR_Employees.csv`: 30 made-up employees (authoritative feed) |
 | `lab-sources/devtrack` | DevTrack mock REST API (Python, port 8095) and its data |
 | `lab-sources/helptrack` | HelpTrack mock ticketing API (Python, port 8096): tickets plus the Finance Ledger accounts they fulfil |
 | `lab-sources/oktamock` | Okta-compatible lab mock (Python, port 8097, SSWS token auth) and its data; not affiliated with Okta |
 | `lab-sources/scimmock` | CloudWorks SCIM 2.0 service provider (Python, port 8098, RFC 7643/7644, bearer token) and its data |
+| `lab-sources/servicedesk` | Practice SolarWinds Service Desk style API (Python, port 8100, token header) and its data |
 | `lab-sources/pamvault` | VaultLab lab PAM vault (Python, port 8099, SCIM 2.0 + PAM extension, bearer token): 4 safes, 8 privileged accounts, 10 users, 4 groups, 10 safe permissions |
 | `lab-sources/ldap` | Lab directory LDIF (17 users, 5 groups) for the UnboundID in-memory LDAP server (port 1389) |
 | `learning` | BeanShell, rules and workflows course exercises (L01-L09): query, correlation, provisioning plan, rule library, workflow and approval workflow, each tested in the lab; `run-*.txt` are the `iiq console` command files that import and run them |
 | `plugins/LabImpersonation` | Source of the lab Impersonation plugin (REST resource, page, banner snippet) |
-| `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack, HelpTrack, Okta-mock, CloudWorks SCIM and VaultLab PAM APIs, Lab LDAP), MySQL `my.ini`, provisioning-ops XML builder |
+| `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack, HelpTrack, Okta-mock, CloudWorks SCIM, VaultLab PAM and Service Desk APIs, Lab LDAP), MySQL `my.ini`, provisioning-ops XML builder |
 
 All people and data are fictional (`example.com` addresses).
 
@@ -35,9 +37,9 @@ All people and data are fictional (`example.com` addresses).
 
 1. Install IdentityIQ 8.5 (your licensed WAR) on Tomcat 9 with a MySQL 8.4 database, import `init.xml` and, for access requests, `init-lcm.xml`; for VaultLab PAM also `init-pam.xml`. MySQL 8.4 needs `mysql_native_password=ON` (see `scripts/mysql/my.ini`).
 2. Set the lab credentials:
-    - copy each `*.cfg.example` (in `lab-sources/devtrack`, `lab-sources/helptrack`, `lab-sources/oktamock`, `lab-sources/scimmock`, `lab-sources/pamvault`, `lab-sources/ldap`) to the same name without `.example`, then choose passwords;
+    - copy each `*.cfg.example` (in `lab-sources/devtrack`, `lab-sources/helptrack`, `lab-sources/oktamock`, `lab-sources/scimmock`, `lab-sources/pamvault`, `lab-sources/servicedesk`, `lab-sources/ldap`) to the same name without `.example`, then choose passwords;
     - replace `CHANGE_ME` in `lab-sources/ldap/lab-directory.ldif` (test users' password).
-3. Start the data sources: `python -I lab-sources/devtrack/devtrack_api.py`, `python -I lab-sources/helptrack/helptrack_api.py`, `python -I lab-sources/oktamock/okta_mock.py`, `python -I lab-sources/scimmock/scim_server.py`, `python -I lab-sources/pamvault/pam_vault.py`, and the LDAP server as in `scripts/start-iiq.ps1` (needs `unboundid-ldapsdk-7.0.6.jar` from Maven Central).
+3. Start the data sources: `python -I lab-sources/devtrack/devtrack_api.py`, `python -I lab-sources/helptrack/helptrack_api.py`, `python -I lab-sources/oktamock/okta_mock.py`, `python -I lab-sources/scimmock/scim_server.py`, `python -I lab-sources/pamvault/pam_vault.py`, `python -I lab-sources/servicedesk/servicedesk_api.py`, and the LDAP server as in `scripts/start-iiq.ps1` (needs `unboundid-ldapsdk-7.0.6.jar` from Maven Central).
 4. Import the configuration in `iiq console`, in this order:
     1. `iiq-config/Rule/*`
     2. `iiq-config/CorrelationConfig/*`

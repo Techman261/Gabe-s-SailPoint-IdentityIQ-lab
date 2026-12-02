@@ -17,6 +17,8 @@ Start-Process python -ArgumentList '-I', "$base\oktamock\okta_mock.py"
 Start-Process python -ArgumentList '-I', "$base\scimmock\scim_server.py"
 # VaultLab PAM vault (SCIM 2.0 + PAM extension, port 8099) used by the "VaultLab PAM" application
 Start-Process python -ArgumentList '-I', "$base\pamvault\pam_vault.py"
+# Practice SolarWinds Service Desk style API (port 8100) used by the "Lab SolarWinds Service Desk" application
+Start-Process python -ArgumentList '-I', "$base\servicedesk\servicedesk_api.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}
