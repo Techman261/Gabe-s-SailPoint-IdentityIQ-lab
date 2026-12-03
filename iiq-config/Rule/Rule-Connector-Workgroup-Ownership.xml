@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Lab Connector Workgroup Ownership">
+  <Description>Adds Gabe Itegbe to each "(application) Owners" workgroup and makes the workgroup own the application and its requestable entitlements. Safe to run again.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+StringBuilder out = new StringBuilder();
+List names = new ArrayList();
+for (Object o : context.getObjects(Application.class, new QueryOptions())) names.add(((Application) o).getName());
+Collections.sort(names);
+for (Object n : names)
+    if (context.getObjectByName(Identity.class, n + " Owners") == null) return "Stopped, nothing changed: missing workgroup for " + n;
+for (Object n : names) {
+    Identity wg = context.getObjectByName(Identity.class, n + " Owners");
+    Identity gabe = context.getObjectByName(Identity.class, "Gabe Itegbe");
+    if (!gabe.isInWorkGroup(wg)) { gabe.add(wg); context.saveObject(gabe); }
+    Application app = context.getObjectByName(Application.class, (String) n);
+    app.setOwner(wg);
+    context.saveObject(app);
+    QueryOptions qo = new QueryOptions();
+    qo.addFilter(Filter.eq("application.name", n));
+    int c = 0;
+    for (Object o : context.getObjects(ManagedAttribute.class, qo)) {
+        ManagedAttribute m = (ManagedAttribute) o;
+        if (m.getAttribute() == null) continue;
+        m.setOwner(wg);
+        context.saveObject(m);
+        c++;
+    }
+    context.commitTransaction();
+    context.decache();
+    out.append(n + ": entitlements owned " + c + "\n");
+}
+return out.toString();
+]]></Source>
+</Rule>

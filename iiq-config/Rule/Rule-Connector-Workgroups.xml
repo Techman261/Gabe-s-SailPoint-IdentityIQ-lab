@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule language="beanshell" name="Lab Connector Workgroups">
+  <Description>Makes every group entitlement requestable and creates one workgroup per application, owned by Gabe Itegbe. Safe to run again.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.TaskManager;
+StringBuilder out = new StringBuilder();
+Identity gabe = context.getObjectByName(Identity.class, "Gabe Itegbe");
+if (gabe == null || gabe.isWorkgroup()) return "Stopped: Gabe Itegbe not found";
+
+// 1. Entitlements people can ask for: those with an attribute. PAM safes and vault accounts have none.
+int changed = 0; int total = 0;
+for (Object o : context.getObjects(ManagedAttribute.class, new QueryOptions())) {
+    ManagedAttribute ma = (ManagedAttribute) o;
+    if (ma.getAttribute() == null) continue;
+    total++;
+    if (!ma.isRequestable()) { ma.setRequestable(true); context.saveObject(ma); changed++; }
+}
+context.commitTransaction();
+out.append("requestable entitlements: " + total + " (changed now: " + changed + ")\n");
+
+// 2. One workgroup per application
+List names = new ArrayList();
+for (Object o : context.getObjects(Application.class, new QueryOptions())) names.add(((Application) o).getName());
+Collections.sort(names);
+for (Object n : names) {
+    String wgName = n + " Owners";
+    Identity wg = context.getObjectByName(Identity.class, wgName);
+    if (wg != null && !wg.isWorkgroup()) { out.append("SKIPPED, a person has this name: " + wgName + "\n"); continue; }
+    boolean isNew = wg == null;
+    if (isNew) {
+        wg = new Identity();
+        wg.setWorkgroup(true);
+        wg.setName(wgName);
+        wg.setDisplayName(wgName);
+        wg.setDescription("Owners group for the " + n + " connector");
+        wg.setPreference(Identity.PRF_WORKGROUP_NOTIFICATION_OPTION, Identity.WorkgroupNotificationOption.Disabled);
+    }
+    wg.setOwner(gabe);
+    context.saveObject(wg);
+    context.commitTransaction();
+    out.append((isNew ? "created " : "already there ") + wgName + "\n");
+}
+
+// 3. Refresh the list that access-request search reads
+TaskResult r = new TaskManager(context).runSync("Full Text Index Refresh", new HashMap());
+out.append("Full Text Index Refresh: " + r.getCompletionStatus() + " " + r.getMessages() + "\n");
+return out.toString();
+]]></Source>
+</Rule>

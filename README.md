@@ -51,7 +51,8 @@ All people and data are fictional (`example.com` addresses).
     Example: `import iiq-config/Rule/Rule-HR-Inactive-From-Status.xml`
 5. In the UI, open DevTrack and Lab LDAP → Configuration → enter the passwords you chose in step 2 → **Test Connection** → Save. Edit the HR Employees file path to where the CSV lives.
 6. Run the tasks from Setup → Tasks: HR Employees Aggregation, Refresh Identity Cube, then each Group Aggregation followed by its Account Aggregation, and finally VaultLab PAM Target Aggregation.
-7. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
+7. Owners (after aggregation): run the rules `Lab Connector Workgroups` and then `Lab Connector Workgroup Ownership`. They create one workgroup per connector, owned by and including Gabe Itegbe, and make it own the connector and its requestable entitlements. The exported applications still list spadmin as owner.
+8. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
 
 ## Notes
 
