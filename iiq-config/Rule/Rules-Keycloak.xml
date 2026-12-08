@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Keycloak Lab Setup">
+  <Description>Encrypts the client secret, tests the connection, then loads Keycloak groups and accounts.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+import sailpoint.connector.*;
+String A = "Lab Keycloak";
+Application app = context.getObjectByName(Application.class, A);
+String s = (String) app.getAttributeValue("client_secret");
+if (!s.matches("\\d+:.*")) {
+    app.setAttribute("client_secret", context.encrypt(s));
+    context.saveObject(app);
+    context.commitTransaction();
+}
+app = context.getObjectByName(Application.class, A);
+StringBuilder out = new StringBuilder("secret encrypted: " + ((String) app.getAttributeValue("client_secret")).matches("\\d+:.*") + "\n");
+ConnectorFactory.getConnector(app, null).testConfiguration();
+out.append("test connection: OK\n");
+String[] names = new String[] { A + " Group Aggregation", A + " Account Aggregation" };
+for (int i = 0; i < names.length; i++) {
+    TaskResult r = new TaskManager(context).runSync(names[i], new HashMap());
+    out.append(names[i] + ": " + r.getCompletionStatus() + " " + r.getMessages() + "\n");
+}
+return out.toString();
+]]></Source>
+</Rule>
+<Rule language="beanshell" name="Keycloak Provisioning Test">
+  <Description>Lab test: create, add group, remove group, disable, enable and delete a Keycloak account for Henry Walsh, who has none.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.api.Provisioner;
+String A = "Lab Keycloak";
+String WHO = "Henry Walsh";
+Link link() {
+    context.decache();
+    return context.getUniqueObject(Link.class, Filter.and(Filter.eq("application.name", A), Filter.eq("identity.displayName", WHO)));
+}
+String gid() {
+    QueryOptions qo = new QueryOptions();
+    qo.addFilter(Filter.eq("application.name", A));
+    qo.addFilter(Filter.eq("displayName", "Engineering"));
+    ManagedAttribute m = context.getUniqueObject(ManagedAttribute.class, Filter.and(qo.getFilters()));
+    return m.getValue();
+}
+String go(AccountRequest.Operation op, ProvisioningPlan.Operation gop) {
+    Link l = link();
+    AccountRequest ar = new AccountRequest(op, A, null, l == null ? null : l.getNativeIdentity());
+    if (gop != null) ar.add(new AttributeRequest("groups", gop, gid()));
+    ProvisioningPlan plan = new ProvisioningPlan();
+    plan.setIdentity(context.getUniqueObject(Identity.class, Filter.eq("displayName", WHO)));
+    plan.add(ar);
+    Provisioner p = new Provisioner(context);
+    ProvisioningProject pr = p.compile(plan);
+    p.execute(pr);
+    String st = "";
+    for (Object o : pr.getPlans()) {
+        ProvisioningPlan x = (ProvisioningPlan) o;
+        if (x.getAccountRequests() == null) continue;
+        for (Object a : x.getAccountRequests()) {
+            AccountRequest r = (AccountRequest) a;
+            ProvisioningResult res = r.getResult() != null ? r.getResult() : x.getResult();
+            st += res == null ? "no result" : res.getStatus() + " " + (res.getErrors() == null ? "" : res.getErrors());
+        }
+    }
+    l = link();
+    return op + " " + (gop == null ? "" : gop) + " -> " + st + " | " + (l == null ? "no account" : l.getAttribute("username") + " groups " + l.getAttribute("groups") + " disabled " + l.isDisabled()) + "\n";
+}
+if (link() != null) return "Stopped: " + WHO + " already has a Keycloak account";
+String s = go(AccountRequest.Operation.Create, null);
+if (link() == null) return s + "Stopped: create did not make an account";
+s += go(AccountRequest.Operation.Modify, ProvisioningPlan.Operation.Add);
+s += go(AccountRequest.Operation.Modify, ProvisioningPlan.Operation.Remove);
+s += go(AccountRequest.Operation.Disable, null);
+s += go(AccountRequest.Operation.Enable, null);
+s += go(AccountRequest.Operation.Delete, null);
+return s;
+]]></Source>
+</Rule>
+</sailpoint>

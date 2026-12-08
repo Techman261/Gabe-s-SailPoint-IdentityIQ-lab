@@ -1,4 +1,4 @@
-# Starts the local IdentityIQ lab, each in its own window: MySQL, Tomcat, DevTrack API, Lab LDAP.
+# Starts the local IdentityIQ lab, each in its own window: MySQL, Tomcat, the mock APIs, Lab LDAP, Keycloak.
 # Stop: Ctrl+C the Lab LDAP and DevTrack windows, close the Tomcat window (or run its bin\shutdown.bat), then
 #   & 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqladmin.exe' -u root --host=127.0.0.1 shutdown
 $base = 'C:\Users\Techg\SailPoint'
@@ -29,4 +29,8 @@ $ldapArgs = @('-cp', "`"$base\ldap\lib\unboundid-ldapsdk-7.0.6.jar`"", 'com.unbo
     '--accessLogToStandardOut')
 foreach ($op in 'add', 'compare', 'delete', 'extended', 'modify', 'modify-dn', 'search') { $ldapArgs += @('--authenticationRequiredOperationType', $op) }
 Start-Process "$env:JAVA_HOME\bin\java.exe" -ArgumentList $ldapArgs
+# Keycloak 26 (port 8180, dev mode, data kept in keycloak\data): SAML sign-in to IdentityIQ (realm "lab")
+# and the "Lab Keycloak" application. Admin console: http://127.0.0.1:8180/admin (user and password in keycloak\keycloak-lab.cfg).
+# With Keycloak running, IdentityIQ sends you to Keycloak to sign in. Local IdentityIQ login: /identityiq/login.jsf?prompt=true
+Start-Process "$base\keycloak\bin\kc.bat" -ArgumentList 'start-dev', '--http-port=8180', '--http-host=127.0.0.1'
 Write-Host 'IdentityIQ takes ~2-3 minutes to deploy: http://localhost:8080/identityiq/login.jsf'

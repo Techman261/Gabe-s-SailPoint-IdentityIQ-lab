@@ -1,0 +1,4 @@
+# Copy to <SailPoint>/keycloak/keycloak-lab.cfg. Set the Keycloak bootstrap admin you created.
+# setup_realm.py adds testUser, testPassword and connectorClientSecret itself.
+adminUser=lab-admin
+adminPassword=CHANGE_ME

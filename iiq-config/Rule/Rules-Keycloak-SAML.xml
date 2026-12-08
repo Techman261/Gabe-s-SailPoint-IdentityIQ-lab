@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Keycloak SAML Correlation" type="SAMLCorrelation">
+  <Description>Finds the IdentityIQ person for a Keycloak SAML sign-in. Keycloak sends the email address as the NameID.</Description>
+  <Signature returnType="Identity">
+    <Inputs>
+      <Argument name="assertionAttributes" type="Map"/>
+    </Inputs>
+  </Signature>
+  <Source><![CDATA[
+import sailpoint.object.*;
+String nameId = (String) assertionAttributes.get("nameId");
+if (nameId == null) return null;
+Identity who = context.getUniqueObject(Identity.class, Filter.ignoreCase(Filter.eq("email", nameId)));
+if (who == null) who = context.getObjectByName(Identity.class, nameId);
+if (who != null && who.isInactive()) return null;
+return who;
+]]></Source>
+</Rule>
+<Rule language="beanshell" name="Keycloak SAML Setup">
+  <Description>Turns on SAML sign-in to IdentityIQ through Keycloak realm lab. Reads the realm signing certificate from Keycloak's SAML descriptor. The rule "Keycloak SAML Off" turns it off again.</Description>
+  <Source><![CDATA[
+import java.io.*;
+import java.net.*;
+import java.util.regex.*;
+import sailpoint.object.*;
+String KC = "http://127.0.0.1:8180/realms/lab";
+String IIQ = "http://localhost:8080/identityiq";
+Configuration sys = context.getObjectByName(Configuration.class, Configuration.OBJ_NAME);
+BufferedReader in = new BufferedReader(new InputStreamReader(new URL(KC + "/protocol/saml/descriptor").openStream(), "UTF-8"));
+StringBuilder sb = new StringBuilder();
+String line;
+while ((line = in.readLine()) != null) sb.append(line);
+in.close();
+Matcher m = Pattern.compile("<(?:ds:)?X509Certificate>([^<]+)</").matcher(sb.toString());
+if (!m.find()) return "No certificate in the Keycloak SAML descriptor";
+String cert = m.group(1).trim();
+
+SAMLConfig c = new SAMLConfig();
+c.setEntityId("identityiq");
+c.setIssuer(KC);
+c.setIdpServiceUrl(KC + "/protocol/saml");
+c.setBindingMethod("urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST");
+c.setNameIdFormat("urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress");
+c.setAssertionConsumerService(IIQ + "/home.jsf");
+c.setIdpPublicKey("-----BEGIN CERTIFICATE-----\n" + cert + "\n-----END CERTIFICATE-----");  // IdentityIQ wants PEM
+c.setSamlCorrelationRule(context.getObjectByName(Rule.class, "Keycloak SAML Correlation"));
+
+Configuration saml = context.getObjectByName(Configuration.class, Configuration.SAML);
+if (saml == null) {
+    saml = new Configuration();
+    saml.setName(Configuration.SAML);
+}
+saml.put(Configuration.SAML_PROVIDER, c);
+context.saveObject(saml);
+sys.put(Configuration.SAML_ENABLED, Boolean.TRUE);
+context.saveObject(sys);
+context.commitTransaction();
+return "SAML sign-in on: IdP " + c.getIdpServiceUrl() + ", ACS " + c.getAssertionConsumerService() + ", certificate " + cert.length() + " chars";
+]]></Source>
+</Rule>
+<Rule language="beanshell" name="Keycloak SAML Off">
+  <Description>Turns SAML sign-in to IdentityIQ off (the SAML settings stay saved). The normal IdentityIQ login page is used again.</Description>
+  <Source><![CDATA[
+import sailpoint.object.*;
+Configuration sys = context.getObjectByName(Configuration.class, Configuration.OBJ_NAME);
+sys.put(Configuration.SAML_ENABLED, Boolean.FALSE);
+context.saveObject(sys);
+context.commitTransaction();
+return "SAML sign-in turned off";
+]]></Source>
+</Rule>
+</sailpoint>

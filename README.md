@@ -1,6 +1,6 @@
 # Gabe's SailPoint IdentityIQ Lab
 
-Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with eight connected applications (including SCIM 2.0, a ticketing integration, an Okta connector and a PAM vault), Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-12-02.
+Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with nine connected applications (including SCIM 2.0, a ticketing integration, an Okta connector, a PAM vault and Keycloak), SAML single sign-on through Keycloak, Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-12-08.
 
 > **No secrets and no SailPoint product files are in this repo.** Passwords are replaced with `CHANGE_ME`. The IdentityIQ WAR/JARs, the database dump and course material are not included: SailPoint software is licensed, and a database dump holds credentials that can be recovered.
 
@@ -14,6 +14,7 @@ Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (To
 | `iiq-config/Application` (cont.) | CloudWorks (SCIM 2.0 connector) against a standards-compliant lab SCIM 2.0 service; schema discovered from `/Schemas`, bearer-token auth, aggregation and provisioning |
 | `iiq-config/Application` (cont.) | VaultLab PAM (SailPoint Privileged Account Management connector, SCIM 2.0 + PAM schemas): safes, privileged accounts, vault users and groups |
 | `iiq-config/Application` (cont.) | Lab SolarWinds Service Desk (Web Services) against a practice API; not SolarWinds software and not affiliated with SolarWinds; 17 users, 4 groups |
+| `iiq-config/Rule/Rules-Keycloak*.xml` | Lab Keycloak (Web Services, OAuth2 client credentials) against the Keycloak admin REST API: users, groups, create/disable/enable/delete, group add/remove; plus SAML sign-in: `Keycloak SAML Correlation` (NameID email to identity), `Keycloak SAML Setup`, `Keycloak SAML Off` |
 | `iiq-config/TargetSource` | VaultLab Safe Permissions: PAM collector that maps safe rights (Use/Retrieve/List accounts, Manage safe) to identities and vault groups |
 | `iiq-config/Rule` | `HR - Inactive From Status`, `DevTrack - Before Provisioning`, `DevTrack - After Provisioning`, plus three lab test rules |
 | `iiq-config/CorrelationConfig` | Account correlation by Employee ID for each application |
@@ -26,10 +27,11 @@ Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (To
 | `lab-sources/scimmock` | CloudWorks SCIM 2.0 service provider (Python, port 8098, RFC 7643/7644, bearer token) and its data |
 | `lab-sources/servicedesk` | Practice SolarWinds Service Desk style API (Python, port 8100, token header) and its data |
 | `lab-sources/pamvault` | VaultLab lab PAM vault (Python, port 8099, SCIM 2.0 + PAM extension, bearer token): 4 safes, 8 privileged accounts, 10 users, 4 groups, 10 safe permissions |
+| `lab-sources/keycloak` | `setup_realm.py` builds Keycloak 26 realm `lab` (20 users from HR plus one orphan, 4 groups, the connector client and the SAML client `identityiq`); `test_saml_login.py` tests SAML sign-in without a browser. Keycloak itself is not included: download it from keycloak.org |
 | `lab-sources/ldap` | Lab directory LDIF (17 users, 5 groups) for the UnboundID in-memory LDAP server (port 1389) |
 | `learning` | BeanShell, rules and workflows course exercises (L01-L09): query, correlation, provisioning plan, rule library, workflow and approval workflow, each tested in the lab; `run-*.txt` are the `iiq console` command files that import and run them |
 | `plugins/LabImpersonation` | Source of the lab Impersonation plugin (REST resource, page, banner snippet) |
-| `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack, HelpTrack, Okta-mock, CloudWorks SCIM, VaultLab PAM and Service Desk APIs, Lab LDAP), MySQL `my.ini`, provisioning-ops XML builder |
+| `scripts` | `start-iiq.ps1` (starts MySQL, Tomcat, DevTrack, HelpTrack, Okta-mock, CloudWorks SCIM, VaultLab PAM and Service Desk APIs, Lab LDAP, Keycloak), MySQL `my.ini`, XML builders for the Web Services applications |
 
 All people and data are fictional (`example.com` addresses).
 
@@ -52,10 +54,17 @@ All people and data are fictional (`example.com` addresses).
 5. In the UI, open DevTrack and Lab LDAP → Configuration → enter the passwords you chose in step 2 → **Test Connection** → Save. Edit the HR Employees file path to where the CSV lives.
 6. Run the tasks from Setup → Tasks: HR Employees Aggregation, Refresh Identity Cube, then each Group Aggregation followed by its Account Aggregation, and finally VaultLab PAM Target Aggregation.
 7. Owners (after aggregation): run the rules `Lab Connector Workgroups` and then `Lab Connector Workgroup Ownership`. They create one workgroup per connector, owned by and including Gabe Itegbe, and make it own the connector and its requestable entitlements. The exported applications still list spadmin as owner.
-8. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
+8. Keycloak and SAML sign-in (optional):
+    1. Unzip Keycloak 26 to `<SailPoint>/keycloak`. Start it once with `KC_BOOTSTRAP_ADMIN_USERNAME` and `KC_BOOTSTRAP_ADMIN_PASSWORD` set: `bin\kc.bat start-dev --http-port=8180 --http-host=127.0.0.1`.
+    2. Copy `lab-sources/keycloak/keycloak-lab.cfg.example` to `<SailPoint>/keycloak/keycloak-lab.cfg` with that admin, then run `python -I lab-sources/keycloak/setup_realm.py`.
+    3. Run `python -I scripts/build_keycloak_app.py tmp.xml <SailPoint>/keycloak/keycloak-lab.cfg`, import `tmp.xml` and `iiq-config/Rule/Rules-Keycloak.xml`, delete `tmp.xml` (it holds the client secret), then run the rule `Keycloak Lab Setup` (encrypts the secret, tests the connection, aggregates).
+    4. Import `iiq-config/Rule/Rules-Keycloak-SAML.xml` and run `Keycloak SAML Setup`. IdentityIQ then sends everyone to Keycloak to sign in. Local login stays at `/identityiq/login.jsf?prompt=true`; the rule `Keycloak SAML Off` turns SAML off.
+9. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
 
 ## Notes
 
 - Run tasks from **Setup → Tasks**, not with `run` in `iiq console`: the console quits and kills the task.
 - Lab LDAP's account search base must stay at `dc=lab,dc=local`, because the connector looks for group memberships under the account base.
+- With SAML on, IdentityIQ needs Keycloak running to sign in. If Keycloak is down, use `/identityiq/login.jsf?prompt=true`.
+- Keycloak 26.6 and later accept an admin REST API token only if it carries the admin API audience: give the connector client the `kc-admin-api` scope (`setup_realm.py` does this).
 - Access requests show Complete only after **Perform Identity Request Maintenance** runs (2:00 AM daily).
