@@ -1,0 +1,4 @@
+# Copy to workday_api.cfg and set your own lab client secret (any random string).
+[oauth]
+clientId = sailpoint-iiq
+clientSecret = CHANGE_ME

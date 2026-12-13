@@ -1,0 +1,884 @@
+{
+  "workers": [
+    {
+      "id": "c03943c59466c6535c4dc5bacc6927c1",
+      "descriptor": "Alice Morgan",
+      "workerId": "1001",
+      "firstName": "Alice",
+      "lastName": "Morgan",
+      "primaryWorkEmail": "alice.morgan@example.com",
+      "primaryWorkPhone": "+1-212-555-0100",
+      "businessTitle": "Chief Executive Officer",
+      "primarySupervisoryOrganization": {
+        "id": "f8cd438d9e029a9ebac104327d5324e1",
+        "descriptor": "Executive"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": null,
+      "hireDate": "2015-03-02",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "b2b7fc64832ca389a04dc812f9fffbff",
+      "descriptor": "Amelia Hughes",
+      "workerId": "1027",
+      "firstName": "Amelia",
+      "lastName": "Hughes",
+      "primaryWorkEmail": "amelia.hughes@example.com",
+      "primaryWorkPhone": "+1-312-555-0126",
+      "businessTitle": "Marketing Coordinator",
+      "primarySupervisoryOrganization": {
+        "id": "6fb767ded482086a1c979baf11363d36",
+        "descriptor": "Marketing"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "84e1b7d7fb5a84dd792e3b5bc3ddc105",
+        "descriptor": "Olivia Grant",
+        "workerId": "1015"
+      },
+      "hireDate": "2025-04-01",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "04d5a76874a761a6fccf45d325b9478c",
+      "descriptor": "Benjamin Ford",
+      "workerId": "1028",
+      "firstName": "Benjamin",
+      "lastName": "Ford",
+      "primaryWorkEmail": "benjamin.ford@example.com",
+      "primaryWorkPhone": "+1-312-555-0127",
+      "businessTitle": "Help Desk Technician",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2022-09-12",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "4949f52ac167c6b60d5a7c3e00a94051",
+      "descriptor": "Brandi Edwards",
+      "workerId": "1031",
+      "firstName": "Brandi",
+      "lastName": "Edwards",
+      "primaryWorkEmail": "brandi.edwards@example.com",
+      "primaryWorkPhone": "+1-214-555-0131",
+      "businessTitle": "Manager Cybersecurity",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Dallas"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2026-11-23",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "714a6b32824ecf35c3493f74858adf6b",
+      "descriptor": "Brian Chen",
+      "workerId": "1002",
+      "firstName": "Brian",
+      "lastName": "Chen",
+      "primaryWorkEmail": "brian.chen@example.com",
+      "primaryWorkPhone": "+1-212-555-0101",
+      "businessTitle": "IT Director",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2020-11-23",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "e3977076c808f0de2711b3840afe29fd",
+      "descriptor": "Carla Ruiz",
+      "workerId": "1003",
+      "firstName": "Carla",
+      "lastName": "Ruiz",
+      "primaryWorkEmail": "carla.ruiz@example.com",
+      "primaryWorkPhone": "+1-312-555-0102",
+      "businessTitle": "Finance Manager",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "c03943c59466c6535c4dc5bacc6927c1",
+        "descriptor": "Alice Morgan",
+        "workerId": "1001"
+      },
+      "hireDate": "2017-04-07",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "233c4372d158d628195714ba5ac555b2",
+      "descriptor": "Chloe Bennett",
+      "workerId": "1029",
+      "firstName": "Chloe",
+      "lastName": "Bennett",
+      "primaryWorkEmail": "chloe.bennett@example.com",
+      "primaryWorkPhone": "+1-212-555-0128",
+      "businessTitle": "Auditor",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "e3977076c808f0de2711b3840afe29fd",
+        "descriptor": "Carla Ruiz",
+        "workerId": "1003"
+      },
+      "hireDate": "2019-02-23",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "cec89e7931ac0e27017a2171a41225bd",
+      "descriptor": "Daniel Kowalski",
+      "workerId": "1030",
+      "firstName": "Daniel",
+      "lastName": "Kowalski",
+      "primaryWorkEmail": "daniel.kowalski@example.com",
+      "primaryWorkPhone": "+1-312-555-0129",
+      "businessTitle": "Sales Representative",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "52304588b1f423aa2e492552cb350840",
+        "descriptor": "Karen Liu",
+        "workerId": "1011"
+      },
+      "hireDate": "2016-07-07",
+      "terminationDate": "2026-11-14",
+      "active": false,
+      "workerType": "Employee"
+    },
+    {
+      "id": "2731b687789067b6a3332a5463a3748f",
+      "descriptor": "David Okafor",
+      "workerId": "1004",
+      "firstName": "David",
+      "lastName": "Okafor",
+      "primaryWorkEmail": "david.okafor@example.com",
+      "primaryWorkPhone": "+1-212-555-0103",
+      "businessTitle": "Systems Engineer",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2024-09-18",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "3401662bd839f141b8c779625d396e9d",
+      "descriptor": "Emma Novak",
+      "workerId": "1005",
+      "firstName": "Emma",
+      "lastName": "Novak",
+      "primaryWorkEmail": "emma.novak@example.com",
+      "primaryWorkPhone": "+1-512-555-0104",
+      "businessTitle": "Security Analyst",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2021-02-02",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "350f50441dc8459968d18a2dc5ccebf6",
+      "descriptor": "Frank Patel",
+      "workerId": "1006",
+      "firstName": "Frank",
+      "lastName": "Patel",
+      "primaryWorkEmail": "frank.patel@example.com",
+      "primaryWorkPhone": "+1-312-555-0105",
+      "businessTitle": "Accountant",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "e3977076c808f0de2711b3840afe29fd",
+        "descriptor": "Carla Ruiz",
+        "workerId": "1003"
+      },
+      "hireDate": "2018-07-13",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "3d709bfbbcdffc54264441ded2d9cd15",
+      "descriptor": "Gabe Itegbe",
+      "workerId": "1000",
+      "firstName": "Gabe",
+      "lastName": "Itegbe",
+      "primaryWorkEmail": "gabe.itegbe@example.com",
+      "primaryWorkPhone": "+1-202-555-0130",
+      "businessTitle": "Senior Director Cybersecurity",
+      "primarySupervisoryOrganization": {
+        "id": "f8cd438d9e029a9ebac104327d5324e1",
+        "descriptor": "Executive"
+      },
+      "location": {
+        "descriptor": "Washington D.C"
+      },
+      "manager": {
+        "id": "c03943c59466c6535c4dc5bacc6927c1",
+        "descriptor": "Alice Morgan",
+        "workerId": "1001"
+      },
+      "hireDate": "2026-11-16",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "6a53fdb1f4284e549544c6fc85ea2b93",
+      "descriptor": "Grace Kim",
+      "workerId": "1007",
+      "firstName": "Grace",
+      "lastName": "Kim",
+      "primaryWorkEmail": "grace.kim@example.com",
+      "primaryWorkPhone": "+1-312-555-0106",
+      "businessTitle": "Payroll Specialist",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "e3977076c808f0de2711b3840afe29fd",
+        "descriptor": "Carla Ruiz",
+        "workerId": "1003"
+      },
+      "hireDate": "2025-12-24",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "2bfb321d49d7f98bcec9319d1b26a261",
+      "descriptor": "Henry Walsh",
+      "workerId": "1008",
+      "firstName": "Henry",
+      "lastName": "Walsh",
+      "primaryWorkEmail": "henry.walsh@example.com",
+      "primaryWorkPhone": "+1-512-555-0107",
+      "businessTitle": "HR Manager",
+      "primarySupervisoryOrganization": {
+        "id": "6598c176c5f53adc5e18c8babe83780f",
+        "descriptor": "HR"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "c03943c59466c6535c4dc5bacc6927c1",
+        "descriptor": "Alice Morgan",
+        "workerId": "1001"
+      },
+      "hireDate": "2022-05-08",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "b51c6843a8642b8f98ae97609a386dbe",
+      "descriptor": "Isabel Santos",
+      "workerId": "1009",
+      "firstName": "Isabel",
+      "lastName": "Santos",
+      "primaryWorkEmail": "isabel.santos@example.com",
+      "primaryWorkPhone": "+1-512-555-0108",
+      "businessTitle": "Recruiter",
+      "primarySupervisoryOrganization": {
+        "id": "6598c176c5f53adc5e18c8babe83780f",
+        "descriptor": "HR"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "2bfb321d49d7f98bcec9319d1b26a261",
+        "descriptor": "Henry Walsh",
+        "workerId": "1008"
+      },
+      "hireDate": "2019-10-19",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "440105084ea6e44f810745042a341217",
+      "descriptor": "Jack Turner",
+      "workerId": "1010",
+      "firstName": "Jack",
+      "lastName": "Turner",
+      "primaryWorkEmail": "jack.turner@example.com",
+      "primaryWorkPhone": "+1-212-555-0109",
+      "businessTitle": "Help Desk Technician",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2016-03-03",
+      "terminationDate": "2026-10-31",
+      "active": false,
+      "workerType": "Employee"
+    },
+    {
+      "id": "52304588b1f423aa2e492552cb350840",
+      "descriptor": "Karen Liu",
+      "workerId": "1011",
+      "firstName": "Karen",
+      "lastName": "Liu",
+      "primaryWorkEmail": "karen.liu@example.com",
+      "primaryWorkPhone": "+1-312-555-0110",
+      "businessTitle": "Sales Director",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "c03943c59466c6535c4dc5bacc6927c1",
+        "descriptor": "Alice Morgan",
+        "workerId": "1001"
+      },
+      "hireDate": "2023-08-14",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "8ea8ec25afab6cb621a649a0901a5575",
+      "descriptor": "Luis Ortega",
+      "workerId": "1012",
+      "firstName": "Luis",
+      "lastName": "Ortega",
+      "primaryWorkEmail": "luis.ortega@example.com",
+      "primaryWorkPhone": "+1-312-555-0111",
+      "businessTitle": "Account Executive",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "52304588b1f423aa2e492552cb350840",
+        "descriptor": "Karen Liu",
+        "workerId": "1011"
+      },
+      "hireDate": "2020-01-25",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "5a284d5e443423b57e4a2e023bcfcb62",
+      "descriptor": "Maya Johnson",
+      "workerId": "1013",
+      "firstName": "Maya",
+      "lastName": "Johnson",
+      "primaryWorkEmail": "maya.johnson@example.com",
+      "primaryWorkPhone": "+1-212-555-0112",
+      "businessTitle": "Account Executive",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "52304588b1f423aa2e492552cb350840",
+        "descriptor": "Karen Liu",
+        "workerId": "1011"
+      },
+      "hireDate": "2017-06-09",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "e4d97f0e1ef65aea3ee28730fe75cc21",
+      "descriptor": "Nathan Brooks",
+      "workerId": "1014",
+      "firstName": "Nathan",
+      "lastName": "Brooks",
+      "primaryWorkEmail": "nathan.brooks@example.com",
+      "primaryWorkPhone": "+1-512-555-0113",
+      "businessTitle": "Sales Representative",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "52304588b1f423aa2e492552cb350840",
+        "descriptor": "Karen Liu",
+        "workerId": "1011"
+      },
+      "hireDate": "2024-11-20",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "84e1b7d7fb5a84dd792e3b5bc3ddc105",
+      "descriptor": "Olivia Grant",
+      "workerId": "1015",
+      "firstName": "Olivia",
+      "lastName": "Grant",
+      "primaryWorkEmail": "olivia.grant@example.com",
+      "primaryWorkPhone": "+1-212-555-0114",
+      "businessTitle": "Marketing Manager",
+      "primarySupervisoryOrganization": {
+        "id": "6fb767ded482086a1c979baf11363d36",
+        "descriptor": "Marketing"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "c03943c59466c6535c4dc5bacc6927c1",
+        "descriptor": "Alice Morgan",
+        "workerId": "1001"
+      },
+      "hireDate": "2021-04-04",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "620dc58948b6e5dc6e52146d983f64a5",
+      "descriptor": "Paul Nelson",
+      "workerId": "1033",
+      "firstName": "Paul",
+      "lastName": "Nelson",
+      "primaryWorkEmail": "paul.nelson@example.com",
+      "primaryWorkPhone": "+1-713-555-0133",
+      "businessTitle": "Senior System Engineer",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Houston"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2026-11-30",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "e7229455e223edd4035c040f368720f9",
+      "descriptor": "Paul Reyes",
+      "workerId": "1016",
+      "firstName": "Paul",
+      "lastName": "Reyes",
+      "primaryWorkEmail": "paul.reyes@example.com",
+      "primaryWorkPhone": "+1-212-555-0115",
+      "businessTitle": "Content Strategist",
+      "primarySupervisoryOrganization": {
+        "id": "6fb767ded482086a1c979baf11363d36",
+        "descriptor": "Marketing"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "84e1b7d7fb5a84dd792e3b5bc3ddc105",
+        "descriptor": "Olivia Grant",
+        "workerId": "1015"
+      },
+      "hireDate": "2018-09-15",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "b67845ee01562685bf4f9c24570ca05d",
+      "descriptor": "Quinn Foster",
+      "workerId": "1017",
+      "firstName": "Quinn",
+      "lastName": "Foster",
+      "primaryWorkEmail": "quinn.foster@example.com",
+      "primaryWorkPhone": "+1-512-555-0116",
+      "businessTitle": "Graphic Designer",
+      "primarySupervisoryOrganization": {
+        "id": "6fb767ded482086a1c979baf11363d36",
+        "descriptor": "Marketing"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "84e1b7d7fb5a84dd792e3b5bc3ddc105",
+        "descriptor": "Olivia Grant",
+        "workerId": "1015"
+      },
+      "hireDate": "2025-02-26",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "aed18d319ba097df99286a7a118b94c7",
+      "descriptor": "Rachel Adams",
+      "workerId": "1018",
+      "firstName": "Rachel",
+      "lastName": "Adams",
+      "primaryWorkEmail": "rachel.adams@example.com",
+      "primaryWorkPhone": "+1-212-555-0117",
+      "businessTitle": "Network Engineer",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2022-07-10",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "1a648b5389e999edc9ac0a602fcb26cc",
+      "descriptor": "Samuel Wright",
+      "workerId": "1019",
+      "firstName": "Samuel",
+      "lastName": "Wright",
+      "primaryWorkEmail": "samuel.wright@example.com",
+      "primaryWorkPhone": "+1-312-555-0118",
+      "businessTitle": "Database Administrator",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2019-12-21",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "f471f100e10090893e0b207971b90568",
+      "descriptor": "Tara Nguyen",
+      "workerId": "1020",
+      "firstName": "Tara",
+      "lastName": "Nguyen",
+      "primaryWorkEmail": "tara.nguyen@example.com",
+      "primaryWorkPhone": "+1-512-555-0119",
+      "businessTitle": "Software Developer",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2016-05-05",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "f9bf4065b08142f7e56ece4d1a6f60b5",
+      "descriptor": "Thomas Whitaker",
+      "workerId": "1032",
+      "firstName": "Thomas",
+      "lastName": "Whitaker",
+      "primaryWorkEmail": "thomas.whitaker@example.com",
+      "primaryWorkPhone": "+1-314-555-0132",
+      "businessTitle": "Lead Engineer Cybersecurity",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "St. Louis"
+      },
+      "manager": {
+        "id": "3d709bfbbcdffc54264441ded2d9cd15",
+        "descriptor": "Gabe Itegbe",
+        "workerId": "1000"
+      },
+      "hireDate": "2026-11-23",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "957e6eff624edce9f3a6e6238ee1e581",
+      "descriptor": "Umar Haddad",
+      "workerId": "1021",
+      "firstName": "Umar",
+      "lastName": "Haddad",
+      "primaryWorkEmail": "umar.haddad@example.com",
+      "primaryWorkPhone": "+1-512-555-0120",
+      "businessTitle": "Cloud Engineer",
+      "primarySupervisoryOrganization": {
+        "id": "f18400c8d524d793a89cb03434b4aebd",
+        "descriptor": "IT"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "714a6b32824ecf35c3493f74858adf6b",
+        "descriptor": "Brian Chen",
+        "workerId": "1002"
+      },
+      "hireDate": "2023-10-16",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "ababfe9365cde08b31bd6ca1a57a329a",
+      "descriptor": "Vanessa Price",
+      "workerId": "1022",
+      "firstName": "Vanessa",
+      "lastName": "Price",
+      "primaryWorkEmail": "vanessa.price@example.com",
+      "primaryWorkPhone": "+1-312-555-0121",
+      "businessTitle": "Financial Analyst",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "e3977076c808f0de2711b3840afe29fd",
+        "descriptor": "Carla Ruiz",
+        "workerId": "1003"
+      },
+      "hireDate": "2020-03-27",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "1c93a3b2bd830b50aa1501a539ab5997",
+      "descriptor": "William Scott",
+      "workerId": "1023",
+      "firstName": "William",
+      "lastName": "Scott",
+      "primaryWorkEmail": "william.scott@example.com",
+      "primaryWorkPhone": "+1-312-555-0122",
+      "businessTitle": "Accounts Payable Clerk",
+      "primarySupervisoryOrganization": {
+        "id": "5ddb88a7f6064d0bbbf1c95a20eed922",
+        "descriptor": "Finance"
+      },
+      "location": {
+        "descriptor": "Chicago"
+      },
+      "manager": {
+        "id": "e3977076c808f0de2711b3840afe29fd",
+        "descriptor": "Carla Ruiz",
+        "workerId": "1003"
+      },
+      "hireDate": "2017-08-11",
+      "terminationDate": "2026-09-30",
+      "active": false,
+      "workerType": "Employee"
+    },
+    {
+      "id": "5fc07886ad4ea01033e31e6f5af70305",
+      "descriptor": "Xavier Bell",
+      "workerId": "1024",
+      "firstName": "Xavier",
+      "lastName": "Bell",
+      "primaryWorkEmail": "xavier.bell@example.com",
+      "primaryWorkPhone": "+1-512-555-0123",
+      "businessTitle": "HR Generalist",
+      "primarySupervisoryOrganization": {
+        "id": "6598c176c5f53adc5e18c8babe83780f",
+        "descriptor": "HR"
+      },
+      "location": {
+        "descriptor": "Austin"
+      },
+      "manager": {
+        "id": "2bfb321d49d7f98bcec9319d1b26a261",
+        "descriptor": "Henry Walsh",
+        "workerId": "1008"
+      },
+      "hireDate": "2024-01-22",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "7abf68b5c420ada284bfae62f54c7a5a",
+      "descriptor": "Yasmin Ali",
+      "workerId": "1025",
+      "firstName": "Yasmin",
+      "lastName": "Ali",
+      "primaryWorkEmail": "yasmin.ali@example.com",
+      "primaryWorkPhone": "+1-212-555-0124",
+      "businessTitle": "Benefits Coordinator",
+      "primarySupervisoryOrganization": {
+        "id": "6598c176c5f53adc5e18c8babe83780f",
+        "descriptor": "HR"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "2bfb321d49d7f98bcec9319d1b26a261",
+        "descriptor": "Henry Walsh",
+        "workerId": "1008"
+      },
+      "hireDate": "2021-06-06",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    },
+    {
+      "id": "90c9e21f00bdaa4bc3e8f92f1dfae75a",
+      "descriptor": "Zachary Cole",
+      "workerId": "1026",
+      "firstName": "Zachary",
+      "lastName": "Cole",
+      "primaryWorkEmail": "zachary.cole@example.com",
+      "primaryWorkPhone": "+1-212-555-0125",
+      "businessTitle": "Sales Representative",
+      "primarySupervisoryOrganization": {
+        "id": "6d4fb54ce143346d160159550027d6f2",
+        "descriptor": "Sales"
+      },
+      "location": {
+        "descriptor": "New York"
+      },
+      "manager": {
+        "id": "52304588b1f423aa2e492552cb350840",
+        "descriptor": "Karen Liu",
+        "workerId": "1011"
+      },
+      "hireDate": "2018-11-17",
+      "terminationDate": null,
+      "active": true,
+      "workerType": "Employee"
+    }
+  ]
+}

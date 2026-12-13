@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Workday Lab Export People">
+  <Description>Writes every person identity (no workgroups, no spadmin) to workday\people.json, used once to seed the practice Workday API.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import java.io.*;
+import sailpoint.object.*;
+String esc(Object o) {
+    if (o == null) return "null";
+    String s = o.toString().replace("\\", "\\\\").replace("\"", "\\\"");
+    return "\"" + s + "\"";
+}
+QueryOptions qo = new QueryOptions();
+qo.addFilter(Filter.eq("workgroup", false));
+qo.addFilter(Filter.ne("name", "spadmin"));
+qo.setOrderBy("name");
+StringBuilder sb = new StringBuilder("[\n");
+int n = 0;
+Iterator it = context.search(Identity.class, qo);
+while (it.hasNext()) {
+    Identity i = (Identity) it.next();
+    if (n++ > 0) sb.append(",\n");
+    Identity m = i.getManager();
+    sb.append("{\"name\":" + esc(i.getName()) + ",\"firstName\":" + esc(i.getFirstname()) + ",\"lastName\":" + esc(i.getLastname())
+        + ",\"displayName\":" + esc(i.getDisplayName()) + ",\"email\":" + esc(i.getEmail())
+        + ",\"employeeId\":" + esc(i.getAttribute("employeeId")) + ",\"department\":" + esc(i.getAttribute("department"))
+        + ",\"location\":" + esc(i.getAttribute("location")) + ",\"jobTitle\":" + esc(i.getAttribute("jobTitle"))
+        + ",\"startDate\":" + esc(i.getAttribute("startDate")) + ",\"endDate\":" + esc(i.getAttribute("endDate"))
+        + ",\"phone\":" + esc(i.getAttribute("phone")) + ",\"manager\":" + esc(m == null ? null : m.getName())
+        + ",\"inactive\":" + i.isInactive() + "}");
+}
+sb.append("\n]\n");
+File f = new File("C:/Users/Techg/SailPoint/workday/people.json");
+f.getParentFile().mkdirs();
+Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8");
+w.write(sb.toString());
+w.close();
+return n + " people written to " + f;
+  ]]></Source>
+</Rule>
+<Rule language="beanshell" name="Workday Lab Setup">
+  <Description>Encrypts the OAuth client secret, tests the connection, aggregates accounts and checks they all correlate.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+import sailpoint.connector.*;
+String A = "Lab Workday";
+Application app = context.getObjectByName(Application.class, A);
+String sec = (String) app.getAttributeValue("client_secret");
+if (!sec.matches("\\d+:.*")) {
+    app.setAttribute("client_secret", context.encrypt(sec));
+    context.saveObject(app);
+    context.commitTransaction();
+}
+app = context.getObjectByName(Application.class, A);
+StringBuilder out = new StringBuilder("secret encrypted: " + ((String) app.getAttributeValue("client_secret")).matches("\\d+:.*") + "\n");
+ConnectorFactory.getConnector(app, null).testConfiguration();
+out.append("test connection: OK\n");
+TaskResult r = new TaskManager(context).runSync(A + " Account Aggregation", new HashMap());
+out.append("aggregation: " + r.getCompletionStatus() + " " + r.getMessages() + "\n");
+out.append("results: " + r.getAttributes() + "\n");
+context.decache();
+List links = context.getObjects(Link.class, new QueryOptions(new Filter[] { Filter.eq("application.name", A) }));
+int ok = 0, dis = 0;
+List bad = new ArrayList();
+for (Object o : links) {
+    Link l = (Link) o;
+    Identity i = l.getIdentity();
+    if (l.isDisabled()) dis++;
+    if (i != null && String.valueOf(l.getAttribute("workerId")).equals(i.getAttribute("employeeId"))) ok++;
+    else bad.add(l.getDisplayableName() + " -> " + (i == null ? "none" : i.getName()));
+}
+out.append("accounts: " + links.size() + ", matched to their identity by employee ID: " + ok + ", terminated (disabled): " + dis + "\n");
+if (!bad.isEmpty()) out.append("not matched: " + bad + "\n");
+return out.toString();
+  ]]></Source>
+</Rule>
+<Rule language="beanshell" name="Workday Lab Schedule">
+  <Description>Schedules "Lab Workday Account Aggregation" every day at 6:00 AM and 4:00 PM US Eastern (America/New_York).</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+String NAME = "Lab Workday Account Aggregation - daily 6 AM and 4 PM Eastern";
+TaskDefinition def = context.getObjectByName(TaskDefinition.class, "Lab Workday Account Aggregation");
+TaskSchedule s = context.getObjectByName(TaskSchedule.class, NAME);
+if (s == null) {
+    s = new TaskSchedule();
+    s.setName(NAME);
+}
+s.setDescription("Runs Lab Workday Account Aggregation at 06:00 and 16:00 America/New_York");
+s.setTaskDefinition(def);
+s.setLauncher("spadmin");
+s.setCronExpressions(null);
+s.addCronExpression("0 0 6,16 * * ?");
+context.saveObject(s);
+context.commitTransaction();
+context.decache();
+s = context.getObjectByName(TaskSchedule.class, NAME);
+java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("EEE yyyy-MM-dd HH:mm zzz");
+f.setTimeZone(TimeZone.getTimeZone("America/New_York"));
+return "schedule: " + s.getName() + "\ncron: " + s.getCronExpressions() + "\nJVM time zone: " + TimeZone.getDefault().getID()
+    + "\nnext run: " + (s.getNextExecution() == null ? "unknown" : f.format(s.getNextExecution()));
+  ]]></Source>
+</Rule>
+</sailpoint>

@@ -19,6 +19,8 @@ Start-Process python -ArgumentList '-I', "$base\scimmock\scim_server.py"
 Start-Process python -ArgumentList '-I', "$base\pamvault\pam_vault.py"
 # Practice SolarWinds Service Desk style API (port 8100) used by the "Lab SolarWinds Service Desk" application
 Start-Process python -ArgumentList '-I', "$base\servicedesk\servicedesk_api.py"
+# Practice Workday style REST API (port 8101, OAuth client in workday\workday_api.cfg) used by the "Lab Workday" application
+Start-Process python -ArgumentList '-I', "$base\workday\workday_api.py"
 # Lab LDAP directory (UnboundID in-memory server, port 1389) used by the "Lab LDAP" application.
 # Bind DN and password are read from ldap\ldap.cfg; data reloads from ldap\lab-directory.ldif on every start.
 $ldapCfg = @{}
