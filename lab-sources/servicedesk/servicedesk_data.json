@@ -48,10 +48,7 @@
       "department": "IT",
       "role": "Service Agent User",
       "disabled": true,
-      "group_ids": [
-        "501",
-        "502"
-      ]
+      "group_ids": []
     },
     {
       "id": "9005",

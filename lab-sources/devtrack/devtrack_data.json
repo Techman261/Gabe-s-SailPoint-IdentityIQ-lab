@@ -74,9 +74,7 @@
       "lastName": "Turner",
       "email": "jack.turner@example.com",
       "status": "active",
-      "groups": [
-        "grp-support"
-      ]
+      "groups": []
     },
     {
       "id": "u1018",
@@ -185,10 +183,7 @@
       "lastName": "Kowalski",
       "email": "daniel.kowalski@example.com",
       "status": "active",
-      "groups": [
-        "grp-viewers",
-        "grp-support"
-      ]
+      "groups": []
     },
     {
       "id": "u1023",
@@ -198,9 +193,7 @@
       "lastName": "Scott",
       "email": "william.scott@example.com",
       "status": "disabled",
-      "groups": [
-        "grp-viewers"
-      ]
+      "groups": []
     },
     {
       "id": "svc01",

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Lab Aggregate Provisioned Apps">
+  <Description>Runs the account aggregation task of every application that supports provisioning.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+StringBuilder o = new StringBuilder();
+for (Object x : context.getObjects(TaskDefinition.class, new QueryOptions(new Filter[] { Filter.eq("type", TaskItemDefinition.Type.AccountAggregation) }))) {
+    TaskDefinition t = (TaskDefinition) x;
+    Object apps = t.getArgument("applications");
+    if (apps == null) continue;
+    Application a = context.getObjectByName(Application.class, apps.toString());
+    if (a == null || !a.supportsFeature(Application.Feature.PROVISIONING)) continue;
+    TaskResult r = new TaskManager(context).runSync(t.getName(), new HashMap());
+    o.append(t.getName() + ": " + r.getCompletionStatus() + "\n");
+}
+context.decache();
+return o + context.runRule(context.getObjectByName(Rule.class, "Lab Leaver Status"), new HashMap());
+  ]]></Source>
+</Rule>
+</sailpoint>

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Workflow explicitTransitions="true" libraries="Identity" name="Lab Leaver - Remove All Entitlements" type="IdentityLifecycle">
+  <Description>Runs when a person is terminated (inactive goes from false to true): removes every entitlement from every account
+on applications that support provisioning, and removes their assigned roles. Accounts stay; nothing is disabled or deleted.
+Changes go through LCM Provisioning with no approvals, so each run is recorded as an access request.</Description>
+  <Variable input="true" name="trigger"/>
+  <Variable input="true" name="event"/>
+  <Variable input="true" name="identityName">
+    <Description>The terminated identity. Set by the trigger, or passed when the workflow is launched by hand.</Description>
+  </Variable>
+  <Variable name="plan"/>
+  <Variable name="summary"/>
+  <Variable initializer="string:none" name="approvalScheme"/>
+  <Variable initializer="string:none" name="notificationScheme"/>
+  <Variable initializer="string:none" name="policyScheme"/>
+  <Variable initializer="string:Lifecycle" name="flow"/>
+  <Variable initializer="true" name="foregroundProvisioning"/>
+  <Variable initializer="false" name="trace"/>
+  <Step icon="Start" name="Start">
+    <Transition to="Build Removal Plan"/>
+  </Step>
+  <Step icon="Default" name="Build Removal Plan" resultVariable="plan">
+    <Description>One Modify request per account with a Remove for each entitlement attribute that has values, plus removal of assigned roles.</Description>
+    <Script>
+      <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.object.ProvisioningPlan.AccountRequest;
+import sailpoint.object.ProvisioningPlan.AttributeRequest;
+import sailpoint.object.Application.Feature;
+
+Identity id = context.getObjectByName(Identity.class, identityName);
+if (id == null || !id.isInactive()) {
+    workflow.put("summary", identityName + ": not found or not terminated, nothing removed");
+    return null;
+}
+ProvisioningPlan plan = new ProvisioningPlan();
+plan.setIdentity(id);
+plan.setComments("Leaver: remove all entitlements after termination");
+List lines = new ArrayList();
+if (id.getLinks() != null) {
+    for (Object o : id.getLinks()) {
+        Link link = (Link) o;
+        Application app = link.getApplication();
+        Schema schema = app.getAccountSchema();
+        if (schema == null || !app.supportsFeature(Feature.PROVISIONING)) continue;
+        AccountRequest ar = new AccountRequest(AccountRequest.Operation.Modify, app.getName(), link.getInstance(), link.getNativeIdentity());
+        for (Object n : schema.getEntitlementAttributeNames()) {
+            List values = sailpoint.tools.Util.asList(link.getAttribute((String) n));
+            if (values == null || values.isEmpty()) continue;
+            ar.add(new AttributeRequest((String) n, ProvisioningPlan.Operation.Remove, new ArrayList(values)));
+            lines.add(app.getName() + " " + n + ": " + values.size());
+        }
+        if (ar.getAttributeRequests() != null && !ar.getAttributeRequests().isEmpty()) plan.add(ar);
+    }
+}
+List roles = new ArrayList();
+if (id.getAssignedRoles() != null) for (Object r : id.getAssignedRoles()) roles.add(((Bundle) r).getName());
+if (!roles.isEmpty()) {
+    AccountRequest iiq = new AccountRequest(AccountRequest.Operation.Modify, ProvisioningPlan.APP_IIQ, null, id.getName());
+    iiq.add(new AttributeRequest(ProvisioningPlan.ATT_IIQ_ASSIGNED_ROLES, ProvisioningPlan.Operation.Remove, roles));
+    plan.add(iiq);
+    lines.add("assigned roles: " + roles);
+}
+if (plan.getAccountRequests() == null || plan.getAccountRequests().isEmpty()) {
+    workflow.put("summary", identityName + ": no entitlements or roles left to remove");
+    return null;
+}
+workflow.put("summary", identityName + ": removing " + lines);
+return plan;
+]]></Source>
+    </Script>
+    <Transition to="Log" when="script:(plan == null)"/>
+    <Transition to="Provision"/>
+  </Step>
+  <Step icon="Task" name="Provision">
+    <Description>Standard LCM Provisioning subprocess with no approvals, notifications or policy checks.</Description>
+    <Arg name="identityName" value="ref:identityName"/>
+    <Arg name="plan" value="ref:plan"/>
+    <Arg name="flow" value="ref:flow"/>
+    <Arg name="approvalScheme" value="ref:approvalScheme"/>
+    <Arg name="notificationScheme" value="ref:notificationScheme"/>
+    <Arg name="policyScheme" value="ref:policyScheme"/>
+    <Arg name="foregroundProvisioning" value="ref:foregroundProvisioning"/>
+    <Arg name="source" value="string:LCM"/>
+    <Arg name="trace" value="ref:trace"/>
+    <WorkflowRef>
+      <Reference class="sailpoint.object.Workflow" name="LCM Provisioning"/>
+    </WorkflowRef>
+    <Transition to="Log"/>
+  </Step>
+  <Step icon="Default" name="Log">
+    <Script>
+      <Source><![CDATA[
+org.apache.logging.log4j.LogManager.getLogger("lab.leaver").info(summary);
+if (wfcontext.getTaskResult() != null) wfcontext.getTaskResult().addMessage(new sailpoint.tools.Message(sailpoint.tools.Message.Type.Info, summary, null));
+]]></Source>
+    </Script>
+    <Transition to="Stop"/>
+  </Step>
+  <Step icon="Stop" name="Stop"/>
+</Workflow>
+<IdentityTrigger attributeName="inactive" disabled="false" handler="sailpoint.api.WorkflowTriggerHandler" name="Lab Leaver - Remove All Entitlements" newValueFilter="true" oldValueFilter="false" type="AttributeChange">
+  <Description>When a person is terminated (inactive false to true), remove all their entitlements and roles.</Description>
+  <HandlerParameters>
+    <Attributes>
+      <Map>
+        <entry key="workflow" value="Lab Leaver - Remove All Entitlements"/>
+      </Map>
+    </Attributes>
+  </HandlerParameters>
+</IdentityTrigger>
+</sailpoint>

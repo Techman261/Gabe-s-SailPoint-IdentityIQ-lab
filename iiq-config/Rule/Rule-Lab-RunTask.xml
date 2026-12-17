@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Lab Run Identity Request Maintenance">
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+TaskResult r = new TaskManager(context).runSync("Perform Identity Request Maintenance", new HashMap());
+context.decache();
+return r.getCompletionStatus() + "\n" + context.runRule(context.getObjectByName(Rule.class, "Lab Leaver Status"), new HashMap());
+  ]]></Source>
+</Rule>
+</sailpoint>

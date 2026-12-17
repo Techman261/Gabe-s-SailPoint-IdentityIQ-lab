@@ -100,11 +100,14 @@ for name, (text, apps) in IT_ROLES.items():
               "    </Profile>\n")
     out.append(x + "  </Profiles>\n</Bundle>\n")
 for name, (text, (attr, values), req, permits) in BUSINESS.items():
-    if values is None:  # anyone with a value: a filter selector
-        sel = f'<CompoundFilter><Filter operation="NOTNULL" property="{attr}"/></CompoundFilter>'
+    # Active people only, so a leaver's roles are not assigned again after the leaver workflow removes them.
+    if values is None:  # anyone with a value
+        match = f'<Filter operation="NOTNULL" property="{attr}"/>'
     else:
-        terms = "".join(f'<MatchTerm name="{attr}" value="{e(v)}"/>' for v in values)
-        sel = f'<MatchExpression>{terms}</MatchExpression>'
+        vals = "".join(f"<String>{e(v)}</String>" for v in values)
+        match = f'<Filter operation="IN" property="{attr}"><Value><List>{vals}</List></Value></Filter>'
+    sel = (f'<CompoundFilter><CompositeFilter operation="AND">{match}'
+           f'<Filter operation="EQ" property="inactive"><Value><Boolean/></Value></Filter></CompositeFilter></CompoundFilter>')
     out.append(f'<Bundle displayName="{name}" name="{name}" type="business">\n' + desc(text) + owner()
                + refs("Permits", permits) + refs("Requirements", req)
                + f"  <Selector><IdentitySelector>{sel}</IdentitySelector></Selector>\n</Bundle>\n")

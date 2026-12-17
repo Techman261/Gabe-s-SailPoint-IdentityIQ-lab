@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Lab Leaver Test">
+  <Description>End-to-end trigger test on Daniel Kowalski, who is terminated in HR: marks him active, then an identity refresh
+reads HR again, sees inactive go false to true and fires the "Lab Leaver - Remove All Entitlements" trigger.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+String WHO = "Daniel Kowalski";
+Identity id = context.getObjectByName(Identity.class, WHO);
+id.setInactive(false);
+context.saveObject(id);
+context.commitTransaction();
+Map args = new HashMap();
+args.put("filter", "name == \"" + WHO + "\"");
+args.put("promoteAttributes", "true");
+args.put("processTriggers", "true");
+args.put("correlateEntitlements", "true");
+args.put("provision", "false");
+TaskResult r = new TaskManager(context).runSync("Refresh Identity Cube", args);
+context.decache();
+return "refresh: " + r.getCompletionStatus() + " " + r.getMessages() + "\n" + context.runRule(context.getObjectByName(Rule.class, "Lab Leaver Status"), new HashMap());
+  ]]></Source>
+</Rule>
+<Rule language="beanshell" name="Lab Leaver Backfill">
+  <Description>Runs the leaver workflow for every person already terminated before the trigger existed.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+StringBuilder o = new StringBuilder();
+for (Object x : context.getObjects(Identity.class, new QueryOptions(new Filter[] { Filter.eq("inactive", true), Filter.eq("workgroup", false) }))) {
+    Identity i = (Identity) x;
+    Map vars = new HashMap();
+    vars.put("identityName", i.getName());
+    WorkflowLaunch wl = new WorkflowLaunch();
+    wl.setWorkflowRef("Lab Leaver - Remove All Entitlements");
+    wl.setCaseName("Lab Leaver - " + i.getName());
+    wl.setTargetClass("Identity");
+    wl.setTargetName(i.getName());
+    wl.setVariables(vars);
+    WorkflowLaunch res = new Workflower(context).launch(wl);
+    o.append(i.getName() + ": " + res.getStatus() + "\n");
+}
+context.decache();
+return o + "\n" + context.runRule(context.getObjectByName(Rule.class, "Lab Leaver Status"), new HashMap());
+  ]]></Source>
+</Rule>
+<Rule language="beanshell" name="Lab Leaver Status">
+  <Description>For each terminated person: entitlements still on accounts, assigned roles, latest access request.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+StringBuilder o = new StringBuilder();
+for (Object x : context.getObjects(Identity.class, new QueryOptions(new Filter[] { Filter.eq("inactive", true), Filter.eq("workgroup", false) }))) {
+    Identity i = (Identity) x;
+    int left = 0;
+    StringBuilder d = new StringBuilder();
+    for (Object y : i.getLinks()) {
+        Link l = (Link) y;
+        Schema s = l.getApplication().getAccountSchema();
+        if (s == null) continue;
+        for (Object n : s.getEntitlementAttributeNames()) {
+            List v = sailpoint.tools.Util.asList(l.getAttribute((String) n));
+            if (v != null && !v.isEmpty()) { left += v.size(); d.append(" " + l.getApplicationName() + "." + n + "=" + v); }
+        }
+    }
+    QueryOptions q = new QueryOptions();
+    q.addFilter(Filter.eq("targetId", i.getId()));
+    q.setOrderBy("created"); q.setOrderAscending(false); q.setResultLimit(1);
+    List reqs = context.getObjects(IdentityRequest.class, q);
+    String req = reqs.isEmpty() ? "none" : ((IdentityRequest) reqs.get(0)).getName() + " " + ((IdentityRequest) reqs.get(0)).getExecutionStatus()
+        + " " + ((IdentityRequest) reqs.get(0)).getCompletionStatus() + " items " + ((IdentityRequest) reqs.get(0)).getItems().size();
+    o.append(i.getName() + ": inactive " + i.isInactive() + ", entitlements left " + left + d + ", roles " + (i.getAssignedRoles() == null ? 0 : i.getAssignedRoles().size())
+        + ", latest request " + req + "\n");
+}
+return o.toString();
+  ]]></Source>
+</Rule>
+</sailpoint>

@@ -4,7 +4,7 @@ Runs on http://127.0.0.1:8097. Auth: header "Authorization: SSWS <token>" (token
 Data: okta_data.json (users, groups, apps, memberships, app assignments). Not affiliated with Okta.
 
 Implemented: users (list/get/me/create/update/lifecycle), user groups & apps, groups (list/get/members,
-add/remove member), apps (list/get/users), meta schema/types, logs (empty). Unknown paths return 404
+add/remove member), apps (list/get/users, assign/unassign user), meta schema/types, logs (empty). Unknown paths return 404
 and are printed, so missing calls are easy to spot.
 """
 import configparser
@@ -246,6 +246,22 @@ class H(BaseHTTPRequestHandler):
                     items = [a for a in items if a["id"] in aids]
                 chunk, nxt = self.page(items, qs, path)
                 return self.send(200, [app_out(a) for a in chunk], nxt)
+            # Assign a user to an app (POST /apps/{id}/users) or remove the assignment (DELETE /apps/{id}/users/{uid}).
+            m = re.fullmatch(r"/api/v1/apps/([^/]+)/users(?:/([^/]+))?", path)
+            if m and (method == "POST" and not m.group(2) or method == "DELETE" and m.group(2)):
+                usr = find_user(d, m.group(2) or self.body().get("id", ""))
+                if not usr or not any(a["id"] == m.group(1) for a in d["apps"]):
+                    return self.send(404, {"errorCode": "E0000007", "errorSummary": "Not found"})
+                pair = [m.group(1), usr["id"]]
+                if method == "POST":
+                    if pair not in d["appAssignments"]:
+                        d["appAssignments"].append(pair)
+                    save(d)
+                    return self.send(200, {"id": usr["id"], "scope": "USER", "status": "ACTIVE"})
+                if pair in d["appAssignments"]:
+                    d["appAssignments"].remove(pair)
+                save(d)
+                return self.send(204)
             m = re.fullmatch(r"/api/v1/apps/([^/]+)(/users|/groups)?", path)
             if method == "GET" and m:
                 a = next((x for x in d["apps"] if x["id"] == m.group(1)), None)
