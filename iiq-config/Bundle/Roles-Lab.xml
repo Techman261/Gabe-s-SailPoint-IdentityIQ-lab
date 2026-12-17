@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Bundle displayName="Employee Base Access" name="Employee Base Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Access every employee gets: VPN, chat, staff workspace, single sign-on."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab LDAP"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>cn=VPN Users,ou=Groups,dc=lab,dc=local</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Okta"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>00geveryone00001</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="CloudWorks (SCIM 2.0)"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>85e8c601-1841-4d78-b1d7-f29536b48962</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Keycloak"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>f8132736-5856-4ded-8eea-348768f83a9f</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="Engineering Access" name="Engineering Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Source control, engineering groups and workspace."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="DevTrack"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>grp-developers</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Okta"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>00gengineering01</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Keycloak"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>eff47bf1-c6c7-42b0-9e92-0741b5c34f42</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="CloudWorks (SCIM 2.0)"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>01ee229f-9749-4444-aa8b-ec396692ad05</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="Security Operations Access" name="Security Operations Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Security team groups, workspace and the vault's Security Operations group."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Okta"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>00gcybersec00001</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="CloudWorks (SCIM 2.0)"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>9756b92a-4139-406a-8bed-ef09803f673b</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="VaultLab PAM"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>b2a4d012-a03b-5ce9-bfa3-383a8c9cfe4c</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="IT Service Desk Access" name="IT Service Desk Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Service desk agent and DevTrack support access."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab SolarWinds Service Desk"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>501</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="DevTrack"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>grp-support</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="Finance Access" name="Finance Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Finance share, finance workspace and finance apps."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab LDAP"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>cn=Finance Share,ou=Groups,dc=lab,dc=local</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="CloudWorks (SCIM 2.0)"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>a387d674-b560-4e73-b1b7-5c60b07a97f1</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Keycloak"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>1d78e054-386f-4a4b-b205-e6250c5a1ffa</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="Finance Approver Access" name="Finance Approver Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Invoice approval in the Finance Ledger (opens a HelpTrack ticket)."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="HelpTrack Ticketing"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>fin-approver</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="Sales Access" name="Sales Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Sales team group, CRM app and CRM share."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Okta"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>00gsalesteam0001</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab LDAP"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>cn=Sales CRM,ou=Groups,dc=lab,dc=local</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="HR Access" name="HR Access" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="HR portal."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab LDAP"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>cn=HR Portal,ou=Groups,dc=lab,dc=local</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="IAM Administration" name="IAM Administration" type="it">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Privileged: admin groups in the identity and IT tools. Permitted for IT, never assigned automatically."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Profiles>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Okta"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>00goktaadmins001</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab Keycloak"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>704ada0d-dd93-46a6-a4a9-cc4ac7232aff</String></List></Value></Filter></Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="sailpoint.object.Application" name="Lab SolarWinds Service Desk"/></ApplicationRef>
+      <Constraints><Filter operation="CONTAINS_ALL" property="groups"><Value><List><String>504</String></List></Value></Filter></Constraints>
+    </Profile>
+  </Profiles>
+</Bundle>
+<Bundle displayName="All Employees" name="All Employees" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Every person with an HR record."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Employee Base Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><CompoundFilter><Filter operation="NOTNULL" property="employeeId"/></CompoundFilter></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="IT Department" name="IT Department" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Everyone in IT."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Permits>
+    <Reference class="sailpoint.object.Bundle" name="IAM Administration"/>
+  </Permits>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="IT Service Desk Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="department" value="IT"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="Software Engineer" name="Software Engineer" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Engineering job titles."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Engineering Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="jobTitle" value="Software Developer"/><MatchTerm name="jobTitle" value="Systems Engineer"/><MatchTerm name="jobTitle" value="Senior System Engineer"/><MatchTerm name="jobTitle" value="Cloud Engineer"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="Security Team" name="Security Team" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Cybersecurity and security analyst job titles."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Security Operations Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="jobTitle" value="Security Analyst"/><MatchTerm name="jobTitle" value="Lead Engineer Cybersecurity"/><MatchTerm name="jobTitle" value="Manager Cybersecurity"/><MatchTerm name="jobTitle" value="Senior Director Cybersecurity"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="Finance Department" name="Finance Department" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Everyone in Finance."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Permits>
+    <Reference class="sailpoint.object.Bundle" name="Finance Approver Access"/>
+  </Permits>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Finance Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="department" value="Finance"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="Finance Manager" name="Finance Manager" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Finance managers approve invoices."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Finance Approver Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="jobTitle" value="Finance Manager"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="Sales Department" name="Sales Department" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Everyone in Sales."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="Sales Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="department" value="Sales"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+<Bundle displayName="HR Department" name="HR Department" type="business">
+  <Attributes><Map><entry key="sysDescriptions"><value><Map><entry key="en_US" value="Everyone in HR."/></Map></value></entry></Map></Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="Gabe Itegbe"/></Owner>
+  <Requirements>
+    <Reference class="sailpoint.object.Bundle" name="HR Access"/>
+  </Requirements>
+  <Selector><IdentitySelector><MatchExpression><MatchTerm name="department" value="HR"/></MatchExpression></IdentitySelector></Selector>
+</Bundle>
+</sailpoint>

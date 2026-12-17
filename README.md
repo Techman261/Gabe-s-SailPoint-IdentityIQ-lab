@@ -1,6 +1,6 @@
 # Gabe's SailPoint IdentityIQ Lab
 
-Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with ten connected applications (including SCIM 2.0, a ticketing integration, an Okta connector, a PAM vault, Keycloak and a Workday style HR feed), SAML single sign-on through Keycloak, Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-12-13.
+Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (Tomcat 9.0.118, Java 21, MySQL 8.4) with ten connected applications (including SCIM 2.0, a ticketing integration, an Okta connector, a PAM vault, Keycloak and a Workday style HR feed), SAML single sign-on through Keycloak, a role model, Lifecycle Manager, provisioning rules and a lab plugin. Snapshot updated 2026-12-17.
 
 > **No secrets and no SailPoint product files are in this repo.** Passwords are replaced with `CHANGE_ME`. The IdentityIQ WAR/JARs, the database dump and course material are not included: SailPoint software is licensed, and a database dump holds credentials that can be recovered.
 
@@ -16,6 +16,7 @@ Configuration-as-code backup of a single-PC **SailPoint IdentityIQ 8.5** lab (To
 | `iiq-config/Application` (cont.) | Lab SolarWinds Service Desk (Web Services) against a practice API; not SolarWinds software and not affiliated with SolarWinds; 17 users, 4 groups |
 | `iiq-config/Rule/Rules-Keycloak*.xml` | Lab Keycloak (Web Services, OAuth2 client credentials) against the Keycloak admin REST API: users, groups, create/disable/enable/delete, group add/remove; plus SAML sign-in: `Keycloak SAML Correlation` (NameID email to identity), `Keycloak SAML Setup`, `Keycloak SAML Off` |
 | `iiq-config/Rule/Rules-Workday.xml` | Lab Workday (Web Services, read-only, OAuth2 client credentials) against a practice Workday style REST API; not Workday software and not affiliated with Workday. 34 workers matched to identities by worker ID = Employee ID; terminated workers aggregate as disabled. `Workday Lab Setup` (encrypts the secret, tests, aggregates, checks correlation) and `Workday Lab Schedule` (aggregation daily at 6:00 AM and 4:00 PM US Eastern, cron `0 0 6,16 * * ?`) |
+| `iiq-config/Bundle/Roles-Lab.xml` | Role model (built by `scripts/build_lab_roles.py`): 9 IT roles that map entitlements across the applications (Employee Base, Engineering, Security Operations, IT Service Desk, Finance, Finance Approver, Sales, HR, IAM Administration) and 8 business roles assigned by department or job title that require or permit them. `iiq-config/Rule/Rules-LabRoles.xml`: `Lab Roles Refresh` refreshes assignments and detection without provisioning and reports per role |
 | `iiq-config/TargetSource` | VaultLab Safe Permissions: PAM collector that maps safe rights (Use/Retrieve/List accounts, Manage safe) to identities and vault groups |
 | `iiq-config/Rule` | `HR - Inactive From Status`, `DevTrack - Before Provisioning`, `DevTrack - After Provisioning`, plus three lab test rules |
 | `iiq-config/CorrelationConfig` | Account correlation by Employee ID for each application |
@@ -62,7 +63,8 @@ All people and data are fictional (`example.com` addresses).
     3. Run `python -I scripts/build_keycloak_app.py tmp.xml <SailPoint>/keycloak/keycloak-lab.cfg`, import `tmp.xml` and `iiq-config/Rule/Rules-Keycloak.xml`, delete `tmp.xml` (it holds the client secret), then run the rule `Keycloak Lab Setup` (encrypts the secret, tests the connection, aggregates).
     4. Import `iiq-config/Rule/Rules-Keycloak-SAML.xml` and run `Keycloak SAML Setup`. IdentityIQ then sends everyone to Keycloak to sign in. Local login stays at `/identityiq/login.jsf?prompt=true`; the rule `Keycloak SAML Off` turns SAML off.
 9. Workday (optional): copy `lab-sources/workday` to `<SailPoint>/workday`, copy `workday_api.cfg.example` to `workday_api.cfg` with your own secret, delete `workday_data.json` if you want new workers from your own identities (run `Workday Lab Export People` first), run `python -I seed.py`, then start `workday_api.py`. Run `python -I scripts/build_workday_app.py tmp.xml <SailPoint>/workday/workday_api.cfg`, import `tmp.xml` and `iiq-config/Rule/Rules-Workday.xml`, delete `tmp.xml` (it holds the client secret), then run the rules `Workday Lab Setup` and `Workday Lab Schedule`.
-10. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
+10. Roles (after aggregation): import `iiq-config/Bundle/Roles-Lab.xml` and `iiq-config/Rule/Rules-LabRoles.xml`, then run `Lab Roles Refresh`. It assigns business roles and detects IT roles but provisions nothing.
+11. Plugin: zip `manifest.xml`, `ui/` and a compiled `lib/lab-impersonation.jar` (see `plugins/LabImpersonation/README.md`), then install it under Gear → Plugins.
 
 ## Notes
 

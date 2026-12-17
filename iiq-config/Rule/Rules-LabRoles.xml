@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Lab Roles Refresh">
+  <Description>Refreshes every identity's roles (assignment rules and IT role detection) without provisioning, then reports per role.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+Map args = new HashMap();
+args.put("correlateEntitlements", "true");
+args.put("provision", "false");
+args.put("filter", "workgroup == false");
+TaskResult r = new TaskManager(context).runSync("Refresh Identity Cube", args);
+StringBuilder o = new StringBuilder("refresh: " + r.getCompletionStatus() + " " + (r.getMessages() == null ? "" : r.getMessages().toString()) + "\n");
+context.decache();
+List roles = context.getObjects(Bundle.class, new QueryOptions(new Filter[0]));
+Collections.sort(roles, new Comparator() { public int compare(Object a, Object b) {
+    int t = ((Bundle) b).getType().compareTo(((Bundle) a).getType());
+    return t != 0 ? t : ((Bundle) a).getName().compareTo(((Bundle) b).getName()); } });
+List people = context.getObjects(Identity.class, new QueryOptions(new Filter[] { Filter.eq("workgroup", false) }));
+for (Object x : roles) {
+    Bundle b = (Bundle) x;
+    int assigned = 0, detected = 0, complete = 0;
+    for (Object y : people) {
+        Identity i = (Identity) y;
+        boolean a = i.getAssignedRoles() != null && i.getAssignedRoles().contains(b);
+        boolean d = i.getDetectedRoles() != null && i.getDetectedRoles().contains(b);
+        if (a) {
+            assigned++;
+            boolean all = true;
+            if (b.getRequirements() != null) for (Object q : b.getRequirements())
+                if (i.getDetectedRoles() == null || !i.getDetectedRoles().contains(q)) all = false;
+            if (all) complete++;
+        }
+        if (d) detected++;
+    }
+    if ("business".equals(b.getType()))
+        o.append(String.format("%-28s business  assigned %2d, already have all required access %2d%n", new Object[] { b.getName(), assigned, complete }));
+    else
+        o.append(String.format("%-28s IT        detected %2d%n", new Object[] { b.getName(), detected }));
+}
+return o.toString();
+  ]]></Source>
+</Rule>
+</sailpoint>
