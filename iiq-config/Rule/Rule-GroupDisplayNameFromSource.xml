@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Group Display Name From Source" type="GroupAggregationRefresh">
+  <Description>Group Aggregation Refresh rule: keeps each group's display name (and description) in step with the source.
+Group aggregation sets the display name only when it first creates a group; after that a rename in the source only
+changes the group's attributes. Set this rule as "Group Aggregation Refresh Rule" on a group aggregation task.</Description>
+  <Signature returnType="Object">
+    <Inputs>
+      <Argument name="environment"/>
+      <Argument name="obj"><Description>The ResourceObject read from the source.</Description></Argument>
+      <Argument name="accountGroup"><Description>The ManagedAttribute being updated.</Description></Argument>
+      <Argument name="groupApplication"/>
+    </Inputs>
+    <Returns><Argument name="accountGroup"/></Returns>
+  </Signature>
+  <Source><![CDATA[
+import sailpoint.object.*;
+Schema schema = groupApplication.getSchema(obj.getObjectType() == null ? "group" : obj.getObjectType());
+String displayAttr = schema == null ? null : schema.getDisplayAttribute();
+Object name = (displayAttr != null && displayAttr.length() > 0) ? obj.getAttribute(displayAttr) : obj.getDisplayName();
+if (name != null && name.toString().trim().length() > 0 && !name.toString().equals(accountGroup.getDisplayName())) {
+    log.info("Group display name: " + groupApplication.getName() + " " + accountGroup.getValue()
+        + " '" + accountGroup.getDisplayName() + "' -> '" + name + "'");
+    accountGroup.setDisplayName(name.toString());
+}
+String descAttr = schema == null ? null : schema.getDescriptionAttribute();
+if (descAttr != null && descAttr.length() > 0 && obj.getAttribute(descAttr) != null) {
+    accountGroup.addDescription("en_US", obj.getAttribute(descAttr).toString());
+}
+return accountGroup;
+  ]]></Source>
+</Rule>
+</sailpoint>

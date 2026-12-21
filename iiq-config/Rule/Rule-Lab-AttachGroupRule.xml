@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+<Rule language="beanshell" name="Lab Attach Group Display Name Rule">
+  <Description>Sets "Group Display Name From Source" as the refresh rule on every group aggregation task that has an
+application and no other refresh rule, runs each task, and lists every display name that changed.</Description>
+  <Source><![CDATA[
+import java.util.*;
+import sailpoint.object.*;
+import sailpoint.api.*;
+String RULE = "Group Display Name From Source";
+Map names() {
+    context.decache();
+    Map m = new TreeMap();
+    for (Object x : context.getObjects(ManagedAttribute.class)) {
+        ManagedAttribute a = (ManagedAttribute) x;
+        if (a.getValue() == null) continue;
+        m.put(a.getApplication().getName() + " | " + a.getAttribute() + " | " + a.getValue(), "" + a.getDisplayName());
+    }
+    return m;
+}
+StringBuilder o = new StringBuilder();
+Map before = names();
+List run = new ArrayList();
+for (Object x : context.getObjects(TaskDefinition.class)) {
+    TaskDefinition t = (TaskDefinition) x;
+    if (t.isTemplate() || !"group".equals(t.getArgument("aggregationType")) || t.getArgument("applications") == null) continue;
+    Object cur = t.getArgument("accountGroupRefreshRule");
+    if (cur != null && cur.toString().length() > 0 && !RULE.equals(cur.toString())) {
+        o.append("SKIPPED " + t.getName() + ": already has rule " + cur + "\n");
+        continue;
+    }
+    t.setArgument("accountGroupRefreshRule", RULE);
+    context.saveObject(t);
+    run.add(t.getName());
+}
+context.commitTransaction();
+for (Object n : run) {
+    TaskResult r = new TaskManager(context).runSync((String) n, new HashMap());
+    o.append("RAN " + n + ": " + r.getCompletionStatus() + " total " + r.getAttribute("total") + " " + (r.getMessages() == null ? "" : r.getMessages().toString()) + "\n");
+}
+Map after = names();
+int changed = 0;
+for (Object k : after.keySet()) {
+    if (!after.get(k).equals(before.get(k))) { changed++; o.append("CHANGED " + k + ": '" + before.get(k) + "' -> '" + after.get(k) + "'\n"); }
+}
+o.append("COMPARED " + after.size() + " entitlements, " + changed + " display names changed\n");
+return o.toString();
+  ]]></Source>
+</Rule>
+</sailpoint>
